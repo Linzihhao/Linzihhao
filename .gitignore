@@ -1,0 +1,20 @@
+# Visual Studio 暫存檔
+.vs/
+*.user
+*.suo
+*.db.lock
+*.ide
+*.sqlite
+VSWorkspaceState.json
+
+# 編譯產生的執行檔與資料夾
+[Bb]in/
+[Oo]bj/
+*.exe
+*.dll
+*.pdb
+
+# 其他 VB 專案相關雜物
+*.vshost.*
+*.application
+*.manifest
