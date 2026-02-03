@@ -234,7 +234,7 @@ Public Class Mainform
     Private Sub Mainform_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
         'MainformShownState = True 'MainForm顯示狀態為True
     End Sub
-    
+
     Private Sub MainForm1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
         If e.CloseReason = CloseReason.UserClosing Then
             e.Cancel = True
@@ -749,7 +749,7 @@ Public Class Mainform
 
 
     Private Sub btn_Start_Click(sender As Object, e As EventArgs) Handles btn_Start.Click
-        
+
         ShowUserLogDGView_AddData(DataGridView10, ToolStriplblUser.Text & "," & MsgBoxText(LangIndex, 73) & "," & Now)
         'Run_State = 1
         FuncFlag.StartClick = True
@@ -3698,7 +3698,7 @@ Public Class Mainform
         End If
     End Sub
 
-    
+
     Private Sub Btn_ITVB2_Click(sender As Object, e As EventArgs) Handles Btn_ITVB2.Click
         If TextBox3.Text <> "" And TextBox3.Text <> Nothing Then
             Dim a As String = "SET " & TextBox3.Text
