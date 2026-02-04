@@ -41,48 +41,48 @@ Public Class Mainform
 
             MainformShownState = True
             'LoadStepIni() '引入語言.ini檔內的步驟文字敘述       '2026/01/29 Elliott Mark
-            LoadScheduleShift() '引入班次資訊及前班次資訊
-            MessageIniLoad() '引入各站錯誤訊息及解決方法
-            '
-            'ProductParam.Width = SmallWidth
-            '
-            UserPermission = 0 '使用權限為OP(最小權限)
+            'LoadScheduleShift() '引入班次資訊及前班次資訊
+            'MessageIniLoad() '引入各站錯誤訊息及解決方法
+            ''
+            ''ProductParam.Width = SmallWidth
+            ''
+            'UserPermission = 0 '使用權限為OP(最小權限)
             Initialize_DataGridView()   '初始化 DataGridView
-            'LoadLangIni()               '中英切換      '2026/01/29 Elliott Mark
+            ''LoadLangIni()               '中英切換      '2026/01/29 Elliott Mark
 
+
+            ''Timer1.Start() 'Timer1計時器啟動
+            ''ActivationTimer.Start() 'ActivationTimer啟動
+            ''
+            ''************************************************************************
+            ''Initail Motion Card and Find Node
+            'Machine_Initial() '引入伺服、IO、及參數
+            'If Software > 0 Then
+            '    ComPortOpen()
+            '    ComPortOpen1()  '2023/12/26 Elliott
+            'End If
+            'TcpConnect() '20220722 Elliott
+
+            ''B2電動缸
+            'ModClient.IPAddress = "192.168.1.73"
+            'ModClient.Port = "502"
+            'ModClient.Connect()
+            ''
+            ''B3電動缸
+            'ModClient2.IPAddress = "192.168.1.72"
+            'ModClient2.Port = "502"
+            'ModClient2.Connect()
+            ''
+            'Check.Beep = 1 '2022/11/11 Elliott
+            'Check.SafeDoor = 1 '2022/11/11 Elliott
+
+            'MainFormUIRead()    '2025/09/16 Elliott
 
             'Timer1.Start() 'Timer1計時器啟動
             'ActivationTimer.Start() 'ActivationTimer啟動
-            '
-            '************************************************************************
-            'Initail Motion Card and Find Node
-            Machine_Initial() '引入伺服、IO、及參數
-            If Software > 0 Then
-                ComPortOpen()
-                ComPortOpen1()  '2023/12/26 Elliott
-            End If
-            TcpConnect() '20220722 Elliott
 
-            'B2電動缸
-            ModClient.IPAddress = "192.168.1.73"
-            ModClient.Port = "502"
-            ModClient.Connect()
-            '
-            'B3電動缸
-            ModClient2.IPAddress = "192.168.1.72"
-            ModClient2.Port = "502"
-            ModClient2.Connect()
-            '
-            Check.Beep = 1 '2022/11/11 Elliott
-            Check.SafeDoor = 1 '2022/11/11 Elliott
-
-            MainFormUIRead()    '2025/09/16 Elliott
-
-            Timer1.Start() 'Timer1計時器啟動
-            ActivationTimer.Start() 'ActivationTimer啟動
-
-            Run_State = 0
-            ShowUserLogDGView_AddData(DataGridView10, ToolStriplblUser.Text & "," & MsgBoxText(LangIndex, 86) & "," & Now) '顯示步驟紀錄
+            'Run_State = 0
+            'ShowUserLogDGView_AddData(DataGridView10, ToolStriplblUser.Text & "," & MsgBoxText(LangIndex, 86) & "," & Now) '顯示步驟紀錄
         Catch ex As Exception
             '
             MessageBox.Show(MsgBoxText(LangIndex, 4) & ControlChars.CrLf & "Error Message: " & ex.Message, "Error Message...", MessageBoxButtons.OK, MessageBoxIcon.Error)

@@ -752,7 +752,7 @@ Partial Class RecipeSetting
         Me.Cbo_ClapBoard_Color.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Cbo_ClapBoard_Color.FormattingEnabled = True
         Me.Cbo_ClapBoard_Color.Items.AddRange(New Object() {"綠色", "粉色", "白色", "藍色"})
-        Me.Cbo_ClapBoard_Color.Location = New System.Drawing.Point(601, 398)
+        Me.Cbo_ClapBoard_Color.Location = New System.Drawing.Point(601, 395)
         Me.Cbo_ClapBoard_Color.Margin = New System.Windows.Forms.Padding(4)
         Me.Cbo_ClapBoard_Color.Name = "Cbo_ClapBoard_Color"
         Me.Cbo_ClapBoard_Color.Size = New System.Drawing.Size(85, 28)

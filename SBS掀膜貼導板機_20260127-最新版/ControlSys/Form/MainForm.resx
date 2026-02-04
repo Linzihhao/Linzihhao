@@ -2641,7 +2641,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage13.Size" type="System.Drawing.Size, System.Drawing">
-    <value>577, 371</value>
+    <value>576, 370</value>
   </data>
   <data name="TabPage13.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -2857,7 +2857,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage29.Size" type="System.Drawing.Size, System.Drawing">
-    <value>577, 371</value>
+    <value>576, 370</value>
   </data>
   <data name="TabPage29.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -3007,7 +3007,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage30.Size" type="System.Drawing.Size, System.Drawing">
-    <value>577, 371</value>
+    <value>576, 370</value>
   </data>
   <data name="TabPage30.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -3259,7 +3259,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage32.Size" type="System.Drawing.Size, System.Drawing">
-    <value>577, 371</value>
+    <value>576, 370</value>
   </data>
   <data name="TabPage32.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -13185,7 +13185,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 609</value>
+    <value>1166, 612</value>
   </data>
   <data name="TabPage3.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -13239,7 +13239,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 609</value>
+    <value>1166, 612</value>
   </data>
   <data name="TabPage1.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -13290,7 +13290,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 609</value>
+    <value>1166, 612</value>
   </data>
   <data name="TabPage4.TabIndex" type="System.Int32, mscorlib">
     <value>11</value>
@@ -13650,7 +13650,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 609</value>
+    <value>1166, 612</value>
   </data>
   <data name="TabPage5.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -13855,13 +13855,13 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPageErrorLog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 609</value>
+    <value>1166, 612</value>
   </data>
   <data name="TabPageErrorLog.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
   </data>
   <data name="TabPageErrorLog.Text" xml:space="preserve">
-    <value>異常紀錄</value>
+    <value>異常紀錄查詢</value>
   </data>
   <data name="&gt;&gt;TabPageErrorLog.Name" xml:space="preserve">
     <value>TabPageErrorLog</value>
@@ -16864,7 +16864,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 609</value>
+    <value>1166, 612</value>
   </data>
   <data name="TabPage2.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
@@ -18745,7 +18745,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage12.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 609</value>
+    <value>1166, 612</value>
   </data>
   <data name="TabPage12.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
@@ -19453,7 +19453,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage31.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 609</value>
+    <value>1166, 612</value>
   </data>
   <data name="TabPage31.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
@@ -19597,7 +19597,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage7.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -19648,7 +19648,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage8.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -19702,7 +19702,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage14.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage14.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -19756,7 +19756,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage15.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage15.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -19810,7 +19810,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage16.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage16.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -19864,7 +19864,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage17.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage17.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -19918,7 +19918,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage18.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage18.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -19972,7 +19972,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage19.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage19.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
@@ -20026,7 +20026,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage20.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage20.TabIndex" type="System.Int32, mscorlib">
     <value>9</value>
@@ -20080,7 +20080,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage21.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage21.TabIndex" type="System.Int32, mscorlib">
     <value>10</value>
@@ -20134,7 +20134,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage22.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage22.TabIndex" type="System.Int32, mscorlib">
     <value>11</value>
@@ -20188,7 +20188,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage23.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage23.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
@@ -20242,7 +20242,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage24.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage24.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
@@ -20296,7 +20296,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage25.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage25.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
@@ -20350,7 +20350,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage26.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage26.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
@@ -20404,7 +20404,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage27.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage27.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
@@ -20458,7 +20458,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage28.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1161, 270</value>
+    <value>1166, 267</value>
   </data>
   <data name="TabPage28.TabIndex" type="System.Int32, mscorlib">
     <value>17</value>

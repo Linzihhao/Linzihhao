@@ -12,7 +12,7 @@ Public Class RecipeSetting
     Private Sub RecipeSetting_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         '2026/01/27 Elliott
         Select Case UserPermission
-            Case 0, 3
+            Case 0, 2, 3
                 GroupBox1.Enabled = False
                 btn_Add.Enabled = False
                 btn_Save.Enabled = False
@@ -24,7 +24,17 @@ Public Class RecipeSetting
                 NumericUpDown4.Enabled = False
                 NumericUpDown5.Enabled = False
                 NumericUpDown7.Enabled = False
+                GroupBox1.Enabled = True
+                btn_Add.Enabled = True
+                btn_Save.Enabled = True
+                btn_Delete.Enabled = True
+
             Case Else
+                NumericUpDown6.Enabled = True
+                NumericUpDown3.Enabled = True
+                NumericUpDown4.Enabled = True
+                NumericUpDown5.Enabled = True
+                NumericUpDown7.Enabled = True
                 GroupBox1.Enabled = True
                 btn_Add.Enabled = True
                 btn_Save.Enabled = True

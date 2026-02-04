@@ -67,7 +67,7 @@ MainText,66,出料有無隔板,Outfeed Spacer Exist,Có tấm ngăn ra liệu kh
 MainText,67,補充導板,Refill Guide Plate,Bổ sung tấm dẫn
 MainText,68,左側夾持汽缸關閉,Left Clamp Cylinder Off,Đóng xi lanh kẹp trái
 MainText,69,右側夾持汽缸關閉,Right Clamp Cylinder Off,Đóng xi lanh kẹp phải
-MainText,70,異常紀錄,Error Log,Lịch sử lỗi
+MainText,70,"異常紀錄查詢","Alarm History Query","Truy vấn lịch sử lỗi"
 MainText,71,"內部參數及測試","Internal Parameters and Testing","Các tham số nội bộ và thử nghiệm"
 MainText,72,Tiếng Anh,Tiếng Anh,Tiếng Anh
 MainText,73,"相減重量","Subtract Weight","Trọng lượng trừ"
