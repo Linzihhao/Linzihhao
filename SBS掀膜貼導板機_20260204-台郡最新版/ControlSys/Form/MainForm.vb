@@ -42,7 +42,7 @@ Public Class Mainform
             MainformShownState = True
             'LoadStepIni() '引入語言.ini檔內的步驟文字敘述       '2026/01/29 Elliott Mark
             'LoadScheduleShift() '引入班次資訊及前班次資訊
-            'MessageIniLoad() '引入各站錯誤訊息及解決方法
+            ''MessageIniLoad() '引入各站錯誤訊息及解決方法
             ''
             ''ProductParam.Width = SmallWidth
             ''
@@ -61,7 +61,7 @@ Public Class Mainform
             '    ComPortOpen()
             '    ComPortOpen1()  '2023/12/26 Elliott
             'End If
-            'TcpConnect() '20220722 Elliott
+            ''TcpConnect() '20220722 Elliott
 
             ''B2電動缸
             'ModClient.IPAddress = "192.168.1.73"
@@ -236,89 +236,97 @@ Public Class Mainform
     End Sub
 
     Private Sub MainForm1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
-        If e.CloseReason = CloseReason.UserClosing Then
-            e.Cancel = True
-            'Else
-            ShowUserLogDGView_AddData(DataGridView10, ToolStriplblUser.Text & "," & MsgBoxText(LangIndex, 85) & "," & Now)
-            ActivationRec.EndTime = Now
-            ActivationRec.LastTime = ActivationRec.EndTime                                      '2021/04/29-2 Rex
-            CreatFolder() '建立資料夾            '2021/07/01 Rex
-            '2021/04/21 Rex
-            RecordActivation()       '2021/04/22 Rex
-            WriteINI("ActivationTime", "PrevWorkTime", Format(ActivationRec.PrevWorkTime, "0.###"), Filename)
-            WriteINI("ActivationTime", "Schedule", ActivationRec.NowSchedule, Filename)
-            WriteINI("ActivationTime", "IdleTime", Format((ActivationRec.IdleTime / 1000 / 60), "0.###"), Filename)
-            WriteINI("ActivationTime", "AlarmPCTime", Format((ActivationRec.AlarmPCTime / 1000 / 60), "0.###"), Filename)
-            WriteINI("ActivationTime", "AlarmCoatTime", Format((ActivationRec.AlarmCoatTime / 1000 / 60), "0.###"), Filename)
-            WriteINI("ActivationTime", "AlarmCount", Record.AlarmCount, Filename)
-            WriteINI("ActivationTime", "LastTime", ActivationRec.LastTime.ToString, Filename)   '2021/04/29-2 Rex
-            WriteINI("ActivationTime", "FinishedAmount", PDData.FinishedAmount, Filename) '2022/11/22
-            WriteINI("System", "F1_Roll_Count", F1Roll_Count, Filename) '2022/12/29
-            WriteINI("System", "F2_Roll_Count", F2Roll_Count, Filename) '2022/12/29
-            WriteINI("ActivationTime", "B2FinishedAmount", PDData.B2FinishedAmount, Filename) '2023/02/09
-            WriteINI("ActivationTime", "B3FinishedAmount", PDData.B3FinishedAmount, Filename) '2023/02/09
-            WriteINI("System", "F1_Total_Roll_Count", F1_Total_Roll_Count, Filename) '2023/02/24
-            WriteINI("System", "F2_Total_Roll_Count", F2_Total_Roll_Count, Filename) '2023/02/24
-            WriteINI("LoadCell", "Maximum", NumericUpDown9.Value, Filename)
-            WriteINI("LoadCell", "Minimum", NumericUpDown10.Value, Filename)
-            WriteINI("System", "A1_blow_Time", NumUpDown_A1_blow.Value, Filename) '2023/05/26
-            'WriteINI("ActivationTime", "Yield", Record.WorkModCount(0).ToString, Filename)         '2021/05/05 Rex
-            '******************************************************************
-            Timer1.Enabled = False
-            'For i As Integer = 0 To 1
-            '    If ITVCom(i).SerialPort.IsOpen = True Then
-            '        ITVCom(i).SendToCommT("SET 0")
-            '        ITVCom(i).SerialPort.Close()
-            '    End If
-            'Next
-            If Ckb_FingerLift.Checked = True Then
-                WriteINI("System", "FingerLift", "True", Filename)
-            Else
-                WriteINI("System", "FingerLift", "False", Filename)
-            End If
-            If Ckb_RepeatVacuum.Checked = True Then
-                WriteINI("System", "RepeatVacuum", "True", Filename)
-            Else
-                WriteINI("System", "RepeatVacuum", "False", Filename)
-            End If
-            If ModClient.Connected = True Then
-                ModClient.Disconnect()
-            End If
-            If ModClient2.Connected = True Then
-                ModClient2.Disconnect()
-            End If
-            If LoadCell.IsOpen Then LoadCell.Close()
-            'LoadCell.Close()
+        Try
+            If e.CloseReason = CloseReason.UserClosing Then
+                e.Cancel = True
+                'Else
+                ShowUserLogDGView_AddData(DataGridView10, ToolStriplblUser.Text & "," & MsgBoxText(LangIndex, 85) & "," & Now)
+                ActivationRec.EndTime = Now
+                ActivationRec.LastTime = ActivationRec.EndTime                                      '2021/04/29-2 Rex
+                CreatFolder() '建立資料夾            '2021/07/01 Rex
+                '2021/04/21 Rex
+                RecordActivation()       '2021/04/22 Rex
+                WriteINI("ActivationTime", "PrevWorkTime", Format(ActivationRec.PrevWorkTime, "0.###"), Filename)
+                WriteINI("ActivationTime", "Schedule", ActivationRec.NowSchedule, Filename)
+                WriteINI("ActivationTime", "IdleTime", Format((ActivationRec.IdleTime / 1000 / 60), "0.###"), Filename)
+                WriteINI("ActivationTime", "AlarmPCTime", Format((ActivationRec.AlarmPCTime / 1000 / 60), "0.###"), Filename)
+                WriteINI("ActivationTime", "AlarmCoatTime", Format((ActivationRec.AlarmCoatTime / 1000 / 60), "0.###"), Filename)
+                WriteINI("ActivationTime", "AlarmCount", Record.AlarmCount, Filename)
+                WriteINI("ActivationTime", "LastTime", ActivationRec.LastTime.ToString, Filename)   '2021/04/29-2 Rex
+                WriteINI("ActivationTime", "FinishedAmount", PDData.FinishedAmount, Filename) '2022/11/22
+                WriteINI("System", "F1_Roll_Count", F1Roll_Count, Filename) '2022/12/29
+                WriteINI("System", "F2_Roll_Count", F2Roll_Count, Filename) '2022/12/29
+                WriteINI("ActivationTime", "B2FinishedAmount", PDData.B2FinishedAmount, Filename) '2023/02/09
+                WriteINI("ActivationTime", "B3FinishedAmount", PDData.B3FinishedAmount, Filename) '2023/02/09
+                WriteINI("System", "F1_Total_Roll_Count", F1_Total_Roll_Count, Filename) '2023/02/24
+                WriteINI("System", "F2_Total_Roll_Count", F2_Total_Roll_Count, Filename) '2023/02/24
+                WriteINI("LoadCell", "Maximum", NumericUpDown9.Value, Filename)
+                WriteINI("LoadCell", "Minimum", NumericUpDown10.Value, Filename)
+                WriteINI("System", "A1_blow_Time", NumUpDown_A1_blow.Value, Filename) '2023/05/26
+                'WriteINI("ActivationTime", "Yield", Record.WorkModCount(0).ToString, Filename)         '2021/05/05 Rex
+                '******************************************************************
+                Timer1.Enabled = False
+                '2026/02/04 Elliott
+                DT_Timer.Enabled = False
+                ActivationTimer.Enabled = False
+                '
+                'For i As Integer = 0 To 1
+                '    If ITVCom(i).SerialPort.IsOpen = True Then
+                '        ITVCom(i).SendToCommT("SET 0")
+                '        ITVCom(i).SerialPort.Close()
+                '    End If
+                'Next
+                If Ckb_FingerLift.Checked = True Then
+                    WriteINI("System", "FingerLift", "True", Filename)
+                Else
+                    WriteINI("System", "FingerLift", "False", Filename)
+                End If
+                If Ckb_RepeatVacuum.Checked = True Then
+                    WriteINI("System", "RepeatVacuum", "True", Filename)
+                Else
+                    WriteINI("System", "RepeatVacuum", "False", Filename)
+                End If
+                If ModClient.Connected = True Then
+                    ModClient.Disconnect()
+                End If
+                If ModClient2.Connected = True Then
+                    ModClient2.Disconnect()
+                End If
+                If LoadCell.IsOpen Then LoadCell.Close()
+                'LoadCell.Close()
 
-            If gDMCExistCards <> 0 Then
-                If Software > 0 Then
-                    Dim DO_B_num As Integer = (DMC.emIO_Type.RM64 * DMCard(NodeType.IOIdx).Num_OUT64 + DMC.emIO_Type.RM32 * DMCard(NodeType.IOIdx).Num_OUT32) - 1 '2020/09/21 Rex
-                    For i As Integer = 0 To DO_B_num
-                        DMCard(NodeType.IOIdx).D_OUT.Status_B(i) = False
-                    Next
-                    'For j As Integer = 0 To gDMCExistCards - 1
-                    'DMCard(NodeType.ServoIdx).AxisName(AxisIndex.F1).cmdHoming()
-                    'DMCard(NodeType.ServoIdx).AxisName(AxisIndex.F2).cmdHoming()
+                If gDMCExistCards <> 0 Then
+                    If Software > 0 Then
+                        Dim DO_B_num As Integer = (DMC.emIO_Type.RM64 * DMCard(NodeType.IOIdx).Num_OUT64 + DMC.emIO_Type.RM32 * DMCard(NodeType.IOIdx).Num_OUT32) - 1 '2020/09/21 Rex
+                        For i As Integer = 0 To DO_B_num
+                            DMCard(NodeType.IOIdx).D_OUT.Status_B(i) = False
+                        Next
+                        'For j As Integer = 0 To gDMCExistCards - 1
+                        'DMCard(NodeType.ServoIdx).AxisName(AxisIndex.F1).cmdHoming()
+                        'DMCard(NodeType.ServoIdx).AxisName(AxisIndex.F2).cmdHoming()
 
-                    For i As Integer = 0 To AxisIndex.Total - 1
-                        If Software = 2 Then
-                            '關閉伺服馬達
-                            DMCard(NodeType.ServoIdx).AxisName(i).chkSVON(0)
+                        For i As Integer = 0 To AxisIndex.Total - 1
+                            If Software = 2 Then
+                                '關閉伺服馬達
+                                DMCard(NodeType.ServoIdx).AxisName(i).chkSVON(0)
 
-                        End If
-                    Next
-                    Run_State = 3
-                    'IO_Thread.Abort()
-                    Idle_Watch.Stop()
-                    Main_Watch.Stop()
-                    AlarmPC_Watch.Stop()
-                    'Vision_Watch.Stop()
-                    Main_Thread.Abort()
-                    B_DMC_01_close()
+                            End If
+                        Next
+                        Run_State = 3
+                        'IO_Thread.Abort()
+                        Idle_Watch.Stop()
+                        Main_Watch.Stop()
+                        AlarmPC_Watch.Stop()
+                        'Vision_Watch.Stop()
+                        Main_Thread.Abort()
+                        B_DMC_01_close()
+                    End If
                 End If
             End If
-        End If
-        End
+            End
+        Catch ex As Exception
+            Me.Close()
+        End Try
     End Sub
 
 #Region "Initialize DataGridView"
@@ -949,9 +957,31 @@ Public Class Mainform
                     ToolStriplblUser.Text = "OP"
                     UserPermission = 3
                     ShowUserLogDGView_AddData(DataGridView10, ToolStriplblUser.Text & "," & MsgBoxText(LangIndex, 81) & "," & Now)
+                    chkBeep.Checked = True      '2026/02/04 Elliott
                 End If
             End If
         End If
+
+        '2026/02/04 Elliott
+        If Beep_Stop_5_Min = True Then
+            Beep_Stop_5_Min = False
+            chkBeep.Checked = False
+        End If
+        If chkBeep.Checked = False Then
+            If T(878).SOT = False Then T(878).SOT = True
+        Else
+            If T(878).SOT = True Then T(878).SOT = False
+        End If
+        If T(878).Count > 3000 Then
+            T(878).Count = 0
+            chkBeep.Checked = True
+        End If
+        If Beep_ReChk = True Then
+            Beep_ReChk = False
+            chkBeep.Checked = True
+        End If
+        '
+
 
         If Finished_Work = True And Not_TakeOut_Product = True Then
             '2026/01/27 Elliott Mark
@@ -1070,7 +1100,7 @@ Public Class Mainform
                 TextBox15.ForeColor = Color.Black
                 TextBox15.BackColor = Color.Yellow
 
-            Case 10 To 180
+            Case 10 To 180, 1, -90
 
                 If A1.Run_Step = 999 Or A2.Run_Step = 999 Or B11.Run_Step = 999 Or _
                      B3.Run_Step = 999 Or C1.Run_Step = 999 Or D1.Run_Step = 999 Or _
@@ -1210,6 +1240,11 @@ Public Class Mainform
                 CheckBox3.Enabled = True
                 CheckBox10.Enabled = True
                 '*******************
+                '2026/02/04 Elliott
+                Panel2.Enabled = True
+                Panel3.Enabled = True
+                Panel4.Enabled = True
+                '*******************
 
             Case 2 'Engineer
                 ToolStripbtnCMP.Enabled = True                       '2017/04/29    校正增加等级管控
@@ -1261,6 +1296,11 @@ Public Class Mainform
                 Panel1.Enabled = True
                 CheckBox3.Enabled = False
                 CheckBox10.Enabled = False
+                '*******************
+                '2026/02/04 Elliott
+                Panel2.Enabled = True
+                Panel3.Enabled = True
+                Panel4.Enabled = True
                 '*******************
 
             Case 0, 3 'OP       '2026/01/29 Elliott 增加最低權限0:OP最低
@@ -1315,6 +1355,11 @@ Public Class Mainform
                 Panel1.Enabled = False
                 CheckBox3.Enabled = False
                 CheckBox10.Enabled = False
+                '*******************
+                '2026/02/04 Elliott
+                Panel2.Enabled = False
+                Panel3.Enabled = False
+                Panel4.Enabled = False
                 '*******************
 
             Case 4  'RecipeSetting
@@ -1378,11 +1423,16 @@ Public Class Mainform
                 CheckBox3.Enabled = False
                 CheckBox10.Enabled = False
                 '*******************
+                '2026/02/04 Elliott
+                Panel2.Enabled = False
+                Panel3.Enabled = False
+                Panel4.Enabled = False
+                '*******************
         End Select
         '2023/06/08 Elliott 新控制設定判斷
         If UserPermission = 1 Or UserPermission = 2 Then
             Select Case MainRun.Run_Step
-                Case 10 To 180
+                Case 10 To 180, -90, 1
                     ToolStripbtnCMP.Enabled = False
                 Case Else
                     ToolStripbtnCMP.Enabled = True
@@ -1519,17 +1569,17 @@ Public Class Mainform
         '2025/04/01 Elliott
         If Software > 0 Then    '2026/01/30 Elliott
             If DMCard(NodeType.IOIdx).D_OUT.Status_B(48) = True Then
-                Btn_LoadCellToZero.Text = "左側夾持汽缸打開"
+                Btn_LoadCellToZero.Text = MainText(LangIndex, 78)       '2026/02/04 Elliott
                 Btn_LoadCellToZero.BackColor = Color.Green
             Else
-                Btn_LoadCellToZero.Text = "左側夾持汽缸關閉"
+                Btn_LoadCellToZero.Text = MainText(LangIndex, 68)       '2026/02/04 Elliott
                 Btn_LoadCellToZero.BackColor = Color.Red
             End If
             If DMCard(NodeType.IOIdx).D_OUT.Status_B(92) = True Then
-                btn_EndBatch.Text = "右側夾持汽缸打開"
+                btn_EndBatch.Text = MainText(LangIndex, 79)     '2026/02/04 Elliott
                 btn_EndBatch.BackColor = Color.Green
             Else
-                btn_EndBatch.Text = "右側夾持汽缸關閉"
+                btn_EndBatch.Text = MainText(LangIndex, 69)     '2026/02/04 Elliott
                 btn_EndBatch.BackColor = Color.Red
             End If
         End If
@@ -2354,10 +2404,10 @@ Public Class Mainform
         If [DateTime].Compare(Now, ScheduleShiftTime(ScheduleCode.DayShift, 0)) >= 0 And [DateTime].Compare(Now, ScheduleShiftTime(ScheduleCode.DayShift, 1)) < 0 Then
             '現在班次 = 早班
             ActivationRec.NowSchedule = ScheduleCode.DayShift
+            '2026/01/28 Elliott     2026/02/04 Elliott Mark
+            'Label2.Text = MainText(LangIndex, 79) & "(" & ScheduleShiftStr(ScheduleCode.DayShift, 0) & "~" & ScheduleShiftStr(ScheduleCode.DayShift, 1) & ")"
             '2026/01/28 Elliott
-            Label2.Text = MainText(LangIndex, 79) & "(" & ScheduleShiftStr(ScheduleCode.DayShift, 0) & "~" & ScheduleShiftStr(ScheduleCode.DayShift, 1) & ")"
-            '2026/01/28 Elliott Mark
-            'Label2.Text = "早班(" & ScheduleShiftStr(ScheduleCode.DayShift, 0) & "~" & ScheduleShiftStr(ScheduleCode.DayShift, 1) & ")"
+            Label2.Text = "早班(" & ScheduleShiftStr(ScheduleCode.DayShift, 0) & "~" & ScheduleShiftStr(ScheduleCode.DayShift, 1) & ")"
             '時間比較(如果現在時間比中班開始時間還晚，而且比中班結束時間還早)
             'ElseIf [DateTime].Compare(Now, ScheduleShiftTime(ScheduleCode.AfternoonShift, 0)) >= 0 And [DateTime].Compare(Now, ScheduleShiftTime(ScheduleCode.AfternoonShift, 1)) < 0 Then
             '    '現在班次 = 中班
@@ -2367,17 +2417,17 @@ Public Class Mainform
         ElseIf [DateTime].Compare(Now, ScheduleShiftTime(ScheduleCode.NightShift, 0)) >= 0 And [DateTime].Compare(Now, ScheduleShiftTime(ScheduleCode.NightShift, 1)) < 0 Then          '2021/10/07 Rex
             '現在班次 = 晚班
             ActivationRec.NowSchedule = ScheduleCode.NightShift
-            '2026/01/28 Elliott
-            Label2.Text = MainText(LangIndex, 80) & "(" & ScheduleShiftStr(ScheduleCode.NightShift, 0) & "~" & ScheduleShiftStr(ScheduleCode.NightShift, 1) & ")"
-            '2026/01/28 Elliott Mark
-            'Label2.Text = "晚班(" & ScheduleShiftStr(ScheduleCode.NightShift, 0) & "~" & ScheduleShiftStr(ScheduleCode.NightShift, 1) & ")"
+            '2026/01/28 Elliott     2026/02/04 Elliott Mark
+            'Label2.Text = MainText(LangIndex, 80) & "(" & ScheduleShiftStr(ScheduleCode.NightShift, 0) & "~" & ScheduleShiftStr(ScheduleCode.NightShift, 1) & ")"
+            '2026/01/28 Elliott 
+            Label2.Text = "晚班(" & ScheduleShiftStr(ScheduleCode.NightShift, 0) & "~" & ScheduleShiftStr(ScheduleCode.NightShift, 1) & ")"
         Else
             '以上皆為否，現在班次=換日早班
             ActivationRec.NowSchedule = ScheduleCode.AddDayShift                '2021/10/08 Rex
+            '2026/01/28 Elliott     2026/02/04 Elliott Mark
+            'Label2.Text = MainText(LangIndex, 81)
             '2026/01/28 Elliott
-            Label2.Text = MainText(LangIndex, 81)
-            '2026/01/28 Elliott Mark
-            'Label2.Text = "換日早班"
+            Label2.Text = "換日早班"
         End If
 
         ''若目前時間所屬班次與記錄不同，表示已換班，則各項累積時間應歸零
@@ -2622,7 +2672,7 @@ Public Class Mainform
             If FuncFlag.LangIniLoaded = True Then
                 SwitchLanguage(LangIndex)
             End If
-
+            UpdateListViewLanguage()        '2026/01/30 Elliott
         Catch ex As Exception
 
         End Try
@@ -2641,7 +2691,7 @@ Public Class Mainform
             If FuncFlag.LangIniLoaded = True Then
                 SwitchLanguage(LangIndex)
             End If
-
+            UpdateListViewLanguage()        '2026/01/30 Elliott
         Catch ex As Exception
 
         End Try
@@ -3848,7 +3898,7 @@ Public Class Mainform
     End Sub
 
     Private Sub TabControl2_SelectedIndexChanged(sender As Object, e As EventArgs) Handles TabControl2.SelectedIndexChanged       '2026/01/30 Elliott
-        If TabControl1.SelectedTab Is TabPageErrorLog Then
+        If TabControl2.SelectedTab Is TabPageErrorLog Then
             ' 只有切換到這頁才讀取檔案
             LoadLogByDate(DateTimePicker1.Value)
         End If
@@ -4005,6 +4055,7 @@ Public Class Mainform
                         Dim stepIdx As Integer = If(id < 0, 1 + (LangIndex * 2), 0 + (LangIndex * 2))
 
                         Select Case zone
+                            Case "MAINRUN" : translatedMsg = MainRun1.ErrorMessage(stepIdx, absId)
                             Case "A1" : translatedMsg = MA1.ErrorMessage(stepIdx, absId)
                             Case "A2" : translatedMsg = MA2.ErrorMessage(stepIdx, absId)
                             Case "B11" : translatedMsg = MB11.ErrorMessage(stepIdx, absId)

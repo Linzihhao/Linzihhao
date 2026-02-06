@@ -258,7 +258,7 @@ Module Module1
                 Else
                     rt = B_DMC_01_start_ring(gpDMCCardNoList(i), 0)
                     rt = B_DMC_01_get_device_table(gpDMCCardNoList(i), gpDeviceInfo(gpDMCCardNoList(i)))
-                    rt = B_DMC_01_get_node_table(gpDMCCardNoList(i), gpSlaveTable(0, gpDMCCardNoList(i)))
+                    'rt = B_DMC_01_get_node_table(gpDMCCardNoList(i), gpSlaveTable(0, gpDMCCardNoList(i)))
                 End If
             Next i
         End If

@@ -11,7 +11,15 @@ Public Class UserForm
     Dim Alpha As New AlphaParameters
     Dim MinFormHeight As Integer = 350  '2019/03/15 Rex
     Dim MaxFormHeight As Integer = 730
-
+    Dim Name As String      '2026/02/04 Elliott
+    '2026/02/04 Elli
+    Public Class UserItem
+        Public Property FileName As String
+        Public Property DisplayName As String
+        Public Overrides Function ToString() As String
+            Return DisplayName
+        End Function
+    End Class
 
 #Region "Form Event"
 
@@ -28,8 +36,36 @@ Public Class UserForm
         Dim a() As FileInfo = d.GetFiles
         lb_User.Items.Clear()
         For i As Integer = 0 To a.Length - 1
-            lb_User.Items.Add(a(i))
+            Dim item As New UserItem()
+            item.FileName = a(i).Name ' 儲存原始檔名 (例如 GILLION.Use)
+            '2026/02/04 Elliott
+            Select Case a(i).Name
+                Case "GILLION.Use" : item.DisplayName = UserText(LangIndex, 16)
+                Case "ENGINEER.Use" : item.DisplayName = UserText(LangIndex, 17)
+                Case "RecipeSetting.Use" : item.DisplayName = UserText(LangIndex, 18)
+                Case "OP.Use" : item.DisplayName = UserText(LangIndex, 19)
+                Case Else : item.DisplayName = a(i).Name
+            End Select
+
+            lb_User.Items.Add(item) ' 這裡加入的是物件，ListBox 會顯示它的 ToString()
         Next
+
+        '2026/02/04 Elliott Mark
+        'For i As Integer = 0 To a.Length - 1
+        '    Select Case a(i).ToString
+        '        Case "GILLION.Use"
+        '            Name = UserText(LangIndex, 16)
+        '        Case "ENGINEER.Use"
+        '            Name = UserText(LangIndex, 17)
+        '        Case "RecipeSetting.Use"
+        '            Name = UserText(LangIndex, 18)
+        '        Case "OP.Use"
+        '            Name = UserText(LangIndex, 19)
+        '    End Select
+        '    lb_User.Items.Add(Name)
+        '    'lb_User.Items.Add(a(i))
+        'Next
+        '
         lb_User.Focus()
         '
         '2022/04/26 Elliott
@@ -135,15 +171,26 @@ Public Class UserForm
     '    btnDelete.Enabled = True
     'End Sub
     Private Sub lb_User_SelectedIndexChanged(sender As Object, e As EventArgs) Handles lb_User.SelectedIndexChanged '2022/04/26 Elliott
-        Dim SelectName As String = ""
-        SelectName = lb_User.SelectedItem.ToString
-        New_GetFileListData(SelectName)
+        '2026/02/04 Elliott Mark
+        'Dim SelectName As String = ""
+        'SelectName = lb_User.SelectedItem.ToString
+        'New_GetFileListData(SelectName)
+        '
+        '2026/02/04 Elliott
+        If lb_User.SelectedItem Is Nothing Then Exit Sub
+        ' 將選中的項目轉回 UserItem 物件
+        Dim selectedUser As UserItem = DirectCast(lb_User.SelectedItem, UserItem)
+        ' 傳入實際的檔名而非翻譯名稱
+        New_GetFileListData(selectedUser.FileName)
+        '
 
         If UserPermission = 1 Then
+            cboPermission.Enabled = True
             btnSystem.PerformClick()
             GroupBox2.Enabled = True
             GroupBox3.Enabled = True
         Else
+            cboPermission.Enabled = False
             GroupBox2.Enabled = False
             GroupBox3.Enabled = False
         End If
@@ -165,7 +212,22 @@ Public Class UserForm
 
             ' 確保欄位數量正確 (對應你的 5 個變數)
             If fields.Length >= 5 Then
-                txtName.Text = fields(0).Trim()          ' 1. 名稱
+                '2026/02/04 Elliott Mark
+                'txtName.Text = fields(0).Trim()          ' 1. 名稱
+                '2026/02/04 Elliott         1. 名稱
+                Select Case fields(0).Trim()
+                    Case "GILLION"
+                        txtName.Text = UserText(LangIndex, 16)
+                    Case "ENGINEER"
+                        txtName.Text = UserText(LangIndex, 17)
+                    Case "RecipeSetting"
+                        txtName.Text = UserText(LangIndex, 18)
+                    Case "OP"
+                        txtName.Text = UserText(LangIndex, 19)
+                End Select
+
+
+
                 txtPassword.Text = ""
                 txtModify.PasswordChar = "*"c
                 txtModify.Text = fields(1).Trim()        ' 2. 密碼

@@ -31,5 +31,5 @@ Imports System.Runtime.InteropServices
 ' 指定為預設值: 
 ' <Assembly: AssemblyVersion("1.0.*")> 
 
-<Assembly: AssemblyVersion("2026.01.29.1")> 
-<Assembly: AssemblyFileVersion("2026.01.29.1")> 
+<Assembly: AssemblyVersion("2026.02.04.1")> 
+<Assembly: AssemblyFileVersion("2026.02.04.1")> 

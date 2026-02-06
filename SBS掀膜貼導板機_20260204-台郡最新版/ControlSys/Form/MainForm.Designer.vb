@@ -95,26 +95,29 @@ Partial Class Mainform
         Me.Lbl_RecipeWeight = New System.Windows.Forms.Label()
         Me.Label28 = New System.Windows.Forms.Label()
         Me.TabPage29 = New System.Windows.Forms.TabPage()
-        Me.Button16 = New System.Windows.Forms.Button()
-        Me.Button15 = New System.Windows.Forms.Button()
-        Me.Label63 = New System.Windows.Forms.Label()
-        Me.Label62 = New System.Windows.Forms.Label()
-        Me.Label61 = New System.Windows.Forms.Label()
+        Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label60 = New System.Windows.Forms.Label()
+        Me.Button16 = New System.Windows.Forms.Button()
+        Me.Label61 = New System.Windows.Forms.Label()
+        Me.Button15 = New System.Windows.Forms.Button()
+        Me.Label62 = New System.Windows.Forms.Label()
+        Me.Label63 = New System.Windows.Forms.Label()
         Me.TabPage30 = New System.Windows.Forms.TabPage()
-        Me.Button20 = New System.Windows.Forms.Button()
-        Me.Button19 = New System.Windows.Forms.Button()
-        Me.Label67 = New System.Windows.Forms.Label()
+        Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Label66 = New System.Windows.Forms.Label()
+        Me.Button20 = New System.Windows.Forms.Button()
+        Me.Label67 = New System.Windows.Forms.Label()
+        Me.Button19 = New System.Windows.Forms.Button()
         Me.TabPage32 = New System.Windows.Forms.TabPage()
-        Me.Button22 = New System.Windows.Forms.Button()
-        Me.Button21 = New System.Windows.Forms.Button()
-        Me.Label75 = New System.Windows.Forms.Label()
-        Me.Btn_ITVB3 = New System.Windows.Forms.Button()
-        Me.TextBox4 = New System.Windows.Forms.TextBox()
+        Me.Panel4 = New System.Windows.Forms.Panel()
         Me.Label74 = New System.Windows.Forms.Label()
-        Me.Btn_ITVB2 = New System.Windows.Forms.Button()
+        Me.Button22 = New System.Windows.Forms.Button()
         Me.TextBox3 = New System.Windows.Forms.TextBox()
+        Me.Button21 = New System.Windows.Forms.Button()
+        Me.Btn_ITVB2 = New System.Windows.Forms.Button()
+        Me.Label75 = New System.Windows.Forms.Label()
+        Me.TextBox4 = New System.Windows.Forms.TextBox()
+        Me.Btn_ITVB3 = New System.Windows.Forms.Button()
         Me.ToolStrip1 = New System.Windows.Forms.ToolStrip()
         Me.ToolStripBtnUser = New System.Windows.Forms.ToolStripButton()
         Me.ToolStriplblUser = New System.Windows.Forms.ToolStripLabel()
@@ -484,8 +487,11 @@ Partial Class Mainform
         Me.TabPage13.SuspendLayout()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.TabPage29.SuspendLayout()
+        Me.Panel2.SuspendLayout()
         Me.TabPage30.SuspendLayout()
+        Me.Panel3.SuspendLayout()
         Me.TabPage32.SuspendLayout()
+        Me.Panel4.SuspendLayout()
         Me.ToolStrip1.SuspendLayout()
         Me.TableLayoutPanel5.SuspendLayout()
         Me.GroupBox4.SuspendLayout()
@@ -1068,15 +1074,26 @@ Partial Class Mainform
         '
         'TabPage29
         '
-        Me.TabPage29.Controls.Add(Me.Button16)
-        Me.TabPage29.Controls.Add(Me.Button15)
-        Me.TabPage29.Controls.Add(Me.Label63)
-        Me.TabPage29.Controls.Add(Me.Label62)
-        Me.TabPage29.Controls.Add(Me.Label61)
-        Me.TabPage29.Controls.Add(Me.Label60)
+        Me.TabPage29.Controls.Add(Me.Panel2)
         resources.ApplyResources(Me.TabPage29, "TabPage29")
         Me.TabPage29.Name = "TabPage29"
         Me.TabPage29.UseVisualStyleBackColor = True
+        '
+        'Panel2
+        '
+        Me.Panel2.Controls.Add(Me.Label60)
+        Me.Panel2.Controls.Add(Me.Button16)
+        Me.Panel2.Controls.Add(Me.Label61)
+        Me.Panel2.Controls.Add(Me.Button15)
+        Me.Panel2.Controls.Add(Me.Label62)
+        Me.Panel2.Controls.Add(Me.Label63)
+        resources.ApplyResources(Me.Panel2, "Panel2")
+        Me.Panel2.Name = "Panel2"
+        '
+        'Label60
+        '
+        resources.ApplyResources(Me.Label60, "Label60")
+        Me.Label60.Name = "Label60"
         '
         'Button16
         '
@@ -1084,41 +1101,47 @@ Partial Class Mainform
         Me.Button16.Name = "Button16"
         Me.Button16.UseVisualStyleBackColor = True
         '
+        'Label61
+        '
+        resources.ApplyResources(Me.Label61, "Label61")
+        Me.Label61.Name = "Label61"
+        '
         'Button15
         '
         resources.ApplyResources(Me.Button15, "Button15")
         Me.Button15.Name = "Button15"
         Me.Button15.UseVisualStyleBackColor = True
         '
-        'Label63
-        '
-        resources.ApplyResources(Me.Label63, "Label63")
-        Me.Label63.Name = "Label63"
-        '
         'Label62
         '
         resources.ApplyResources(Me.Label62, "Label62")
         Me.Label62.Name = "Label62"
         '
-        'Label61
+        'Label63
         '
-        resources.ApplyResources(Me.Label61, "Label61")
-        Me.Label61.Name = "Label61"
-        '
-        'Label60
-        '
-        resources.ApplyResources(Me.Label60, "Label60")
-        Me.Label60.Name = "Label60"
+        resources.ApplyResources(Me.Label63, "Label63")
+        Me.Label63.Name = "Label63"
         '
         'TabPage30
         '
-        Me.TabPage30.Controls.Add(Me.Button20)
-        Me.TabPage30.Controls.Add(Me.Button19)
-        Me.TabPage30.Controls.Add(Me.Label67)
-        Me.TabPage30.Controls.Add(Me.Label66)
+        Me.TabPage30.Controls.Add(Me.Panel3)
         resources.ApplyResources(Me.TabPage30, "TabPage30")
         Me.TabPage30.Name = "TabPage30"
         Me.TabPage30.UseVisualStyleBackColor = True
+        '
+        'Panel3
+        '
+        Me.Panel3.Controls.Add(Me.Label66)
+        Me.Panel3.Controls.Add(Me.Button20)
+        Me.Panel3.Controls.Add(Me.Label67)
+        Me.Panel3.Controls.Add(Me.Button19)
+        resources.ApplyResources(Me.Panel3, "Panel3")
+        Me.Panel3.Name = "Panel3"
+        '
+        'Label66
+        '
+        resources.ApplyResources(Me.Label66, "Label66")
+        Me.Label66.Name = "Label66"
         '
         'Button20
         '
@@ -1127,6 +1150,11 @@ Partial Class Mainform
         Me.Button20.Name = "Button20"
         Me.Button20.UseVisualStyleBackColor = False
         '
+        'Label67
+        '
+        resources.ApplyResources(Me.Label67, "Label67")
+        Me.Label67.Name = "Label67"
+        '
         'Button19
         '
         Me.Button19.BackColor = System.Drawing.Color.Green
@@ -1134,29 +1162,30 @@ Partial Class Mainform
         Me.Button19.Name = "Button19"
         Me.Button19.UseVisualStyleBackColor = False
         '
-        'Label67
-        '
-        resources.ApplyResources(Me.Label67, "Label67")
-        Me.Label67.Name = "Label67"
-        '
-        'Label66
-        '
-        resources.ApplyResources(Me.Label66, "Label66")
-        Me.Label66.Name = "Label66"
-        '
         'TabPage32
         '
-        Me.TabPage32.Controls.Add(Me.Button22)
-        Me.TabPage32.Controls.Add(Me.Button21)
-        Me.TabPage32.Controls.Add(Me.Label75)
-        Me.TabPage32.Controls.Add(Me.Btn_ITVB3)
-        Me.TabPage32.Controls.Add(Me.TextBox4)
-        Me.TabPage32.Controls.Add(Me.Label74)
-        Me.TabPage32.Controls.Add(Me.Btn_ITVB2)
-        Me.TabPage32.Controls.Add(Me.TextBox3)
+        Me.TabPage32.Controls.Add(Me.Panel4)
         resources.ApplyResources(Me.TabPage32, "TabPage32")
         Me.TabPage32.Name = "TabPage32"
         Me.TabPage32.UseVisualStyleBackColor = True
+        '
+        'Panel4
+        '
+        Me.Panel4.Controls.Add(Me.Label74)
+        Me.Panel4.Controls.Add(Me.Button22)
+        Me.Panel4.Controls.Add(Me.TextBox3)
+        Me.Panel4.Controls.Add(Me.Button21)
+        Me.Panel4.Controls.Add(Me.Btn_ITVB2)
+        Me.Panel4.Controls.Add(Me.Label75)
+        Me.Panel4.Controls.Add(Me.TextBox4)
+        Me.Panel4.Controls.Add(Me.Btn_ITVB3)
+        resources.ApplyResources(Me.Panel4, "Panel4")
+        Me.Panel4.Name = "Panel4"
+        '
+        'Label74
+        '
+        resources.ApplyResources(Me.Label74, "Label74")
+        Me.Label74.Name = "Label74"
         '
         'Button22
         '
@@ -1164,32 +1193,16 @@ Partial Class Mainform
         Me.Button22.Name = "Button22"
         Me.Button22.UseVisualStyleBackColor = True
         '
+        'TextBox3
+        '
+        resources.ApplyResources(Me.TextBox3, "TextBox3")
+        Me.TextBox3.Name = "TextBox3"
+        '
         'Button21
         '
         resources.ApplyResources(Me.Button21, "Button21")
         Me.Button21.Name = "Button21"
         Me.Button21.UseVisualStyleBackColor = True
-        '
-        'Label75
-        '
-        resources.ApplyResources(Me.Label75, "Label75")
-        Me.Label75.Name = "Label75"
-        '
-        'Btn_ITVB3
-        '
-        resources.ApplyResources(Me.Btn_ITVB3, "Btn_ITVB3")
-        Me.Btn_ITVB3.Name = "Btn_ITVB3"
-        Me.Btn_ITVB3.UseVisualStyleBackColor = True
-        '
-        'TextBox4
-        '
-        resources.ApplyResources(Me.TextBox4, "TextBox4")
-        Me.TextBox4.Name = "TextBox4"
-        '
-        'Label74
-        '
-        resources.ApplyResources(Me.Label74, "Label74")
-        Me.Label74.Name = "Label74"
         '
         'Btn_ITVB2
         '
@@ -1197,10 +1210,21 @@ Partial Class Mainform
         Me.Btn_ITVB2.Name = "Btn_ITVB2"
         Me.Btn_ITVB2.UseVisualStyleBackColor = True
         '
-        'TextBox3
+        'Label75
         '
-        resources.ApplyResources(Me.TextBox3, "TextBox3")
-        Me.TextBox3.Name = "TextBox3"
+        resources.ApplyResources(Me.Label75, "Label75")
+        Me.Label75.Name = "Label75"
+        '
+        'TextBox4
+        '
+        resources.ApplyResources(Me.TextBox4, "TextBox4")
+        Me.TextBox4.Name = "TextBox4"
+        '
+        'Btn_ITVB3
+        '
+        resources.ApplyResources(Me.Btn_ITVB3, "Btn_ITVB3")
+        Me.Btn_ITVB3.Name = "Btn_ITVB3"
+        Me.Btn_ITVB3.UseVisualStyleBackColor = True
         '
         'ToolStrip1
         '
@@ -2043,8 +2067,8 @@ Partial Class Mainform
         '
         'ListView1
         '
-        resources.ApplyResources(Me.ListView1, "ListView1")
         Me.ListView1.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader1, Me.ColumnHeader2, Me.ColumnHeader3, Me.ColumnHeader4, Me.ColumnHeader5, Me.ColumnHeader6})
+        resources.ApplyResources(Me.ListView1, "ListView1")
         Me.ListView1.FullRowSelect = True
         Me.ListView1.GridLines = True
         Me.ListView1.Items.AddRange(New System.Windows.Forms.ListViewItem() {CType(resources.GetObject("ListView1.Items"), System.Windows.Forms.ListViewItem)})
@@ -2705,6 +2729,7 @@ Partial Class Mainform
         'numPermissionTime
         '
         resources.ApplyResources(Me.numPermissionTime, "numPermissionTime")
+        Me.numPermissionTime.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         Me.numPermissionTime.Name = "numPermissionTime"
         Me.numPermissionTime.Value = New Decimal(New Integer() {5, 0, 0, 0})
         '
@@ -3765,11 +3790,14 @@ Partial Class Mainform
         Me.TableLayoutPanel1.ResumeLayout(False)
         Me.TableLayoutPanel1.PerformLayout()
         Me.TabPage29.ResumeLayout(False)
-        Me.TabPage29.PerformLayout()
+        Me.Panel2.ResumeLayout(False)
+        Me.Panel2.PerformLayout()
         Me.TabPage30.ResumeLayout(False)
-        Me.TabPage30.PerformLayout()
+        Me.Panel3.ResumeLayout(False)
+        Me.Panel3.PerformLayout()
         Me.TabPage32.ResumeLayout(False)
-        Me.TabPage32.PerformLayout()
+        Me.Panel4.ResumeLayout(False)
+        Me.Panel4.PerformLayout()
         Me.ToolStrip1.ResumeLayout(False)
         Me.ToolStrip1.PerformLayout()
         Me.TableLayoutPanel5.ResumeLayout(False)
@@ -4376,4 +4404,7 @@ Partial Class Mainform
     Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader6 As System.Windows.Forms.ColumnHeader
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
+    Friend WithEvents Panel2 As System.Windows.Forms.Panel
+    Friend WithEvents Panel3 As System.Windows.Forms.Panel
+    Friend WithEvents Panel4 As System.Windows.Forms.Panel
 End Class

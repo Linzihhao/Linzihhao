@@ -2641,7 +2641,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage13.Size" type="System.Drawing.Size, System.Drawing">
-    <value>576, 370</value>
+    <value>773, 371</value>
   </data>
   <data name="TabPage13.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -2661,11 +2661,44 @@
   <data name="&gt;&gt;TabPage13.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <data name="Label60.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="Label60.Font" type="System.Drawing.Font, System.Drawing">
+    <value>新細明體, 15.75pt</value>
+  </data>
+  <data name="Label60.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="Label60.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 19</value>
+  </data>
+  <data name="Label60.Size" type="System.Drawing.Size, System.Drawing">
+    <value>228, 27</value>
+  </data>
+  <data name="Label60.TabIndex" type="System.Int32, mscorlib">
+    <value>138</value>
+  </data>
+  <data name="Label60.Text" xml:space="preserve">
+    <value>F1滾輪掀膜次數：</value>
+  </data>
+  <data name="&gt;&gt;Label60.Name" xml:space="preserve">
+    <value>Label60</value>
+  </data>
+  <data name="&gt;&gt;Label60.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Label60.Parent" xml:space="preserve">
+    <value>Panel2</value>
+  </data>
+  <data name="&gt;&gt;Label60.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="Button16.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="Button16.Location" type="System.Drawing.Point, System.Drawing">
-    <value>459, 59</value>
+    <value>455, 60</value>
   </data>
   <data name="Button16.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -2686,13 +2719,46 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Button16.Parent" xml:space="preserve">
-    <value>TabPage29</value>
+    <value>Panel2</value>
   </data>
   <data name="&gt;&gt;Button16.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
+  </data>
+  <data name="Label61.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="Label61.Font" type="System.Drawing.Font, System.Drawing">
+    <value>新細明體, 15.75pt</value>
+  </data>
+  <data name="Label61.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="Label61.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 60</value>
+  </data>
+  <data name="Label61.Size" type="System.Drawing.Size, System.Drawing">
+    <value>228, 27</value>
+  </data>
+  <data name="Label61.TabIndex" type="System.Int32, mscorlib">
+    <value>139</value>
+  </data>
+  <data name="Label61.Text" xml:space="preserve">
+    <value>F2滾輪掀膜次數：</value>
+  </data>
+  <data name="&gt;&gt;Label61.Name" xml:space="preserve">
+    <value>Label61</value>
+  </data>
+  <data name="&gt;&gt;Label61.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Label61.Parent" xml:space="preserve">
+    <value>Panel2</value>
+  </data>
+  <data name="&gt;&gt;Label61.ZOrder" xml:space="preserve">
+    <value>2</value>
   </data>
   <data name="Button15.Location" type="System.Drawing.Point, System.Drawing">
-    <value>459, 18</value>
+    <value>455, 19</value>
   </data>
   <data name="Button15.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -2713,43 +2779,10 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Button15.Parent" xml:space="preserve">
-    <value>TabPage29</value>
+    <value>Panel2</value>
   </data>
   <data name="&gt;&gt;Button15.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="Label63.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="Label63.Font" type="System.Drawing.Font, System.Drawing">
-    <value>新細明體, 15.75pt</value>
-  </data>
-  <data name="Label63.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="Label63.Location" type="System.Drawing.Point, System.Drawing">
-    <value>229, 59</value>
-  </data>
-  <data name="Label63.Size" type="System.Drawing.Size, System.Drawing">
-    <value>25, 27</value>
-  </data>
-  <data name="Label63.TabIndex" type="System.Int32, mscorlib">
-    <value>141</value>
-  </data>
-  <data name="Label63.Text" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;Label63.Name" xml:space="preserve">
-    <value>Label63</value>
-  </data>
-  <data name="&gt;&gt;Label63.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Label63.Parent" xml:space="preserve">
-    <value>TabPage29</value>
-  </data>
-  <data name="&gt;&gt;Label63.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="Label62.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2761,7 +2794,7 @@
     <value>NoControl</value>
   </data>
   <data name="Label62.Location" type="System.Drawing.Point, System.Drawing">
-    <value>229, 18</value>
+    <value>245, 21</value>
   </data>
   <data name="Label62.Size" type="System.Drawing.Size, System.Drawing">
     <value>25, 27</value>
@@ -2779,76 +2812,67 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Label62.Parent" xml:space="preserve">
-    <value>TabPage29</value>
+    <value>Panel2</value>
   </data>
   <data name="&gt;&gt;Label62.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="Label61.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="Label61.Font" type="System.Drawing.Font, System.Drawing">
-    <value>新細明體, 15.75pt</value>
-  </data>
-  <data name="Label61.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="Label61.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 59</value>
-  </data>
-  <data name="Label61.Size" type="System.Drawing.Size, System.Drawing">
-    <value>228, 27</value>
-  </data>
-  <data name="Label61.TabIndex" type="System.Int32, mscorlib">
-    <value>139</value>
-  </data>
-  <data name="Label61.Text" xml:space="preserve">
-    <value>F2滾輪掀膜次數：</value>
-  </data>
-  <data name="&gt;&gt;Label61.Name" xml:space="preserve">
-    <value>Label61</value>
-  </data>
-  <data name="&gt;&gt;Label61.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Label61.Parent" xml:space="preserve">
-    <value>TabPage29</value>
-  </data>
-  <data name="&gt;&gt;Label61.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
-  <data name="Label60.AutoSize" type="System.Boolean, mscorlib">
+  <data name="Label63.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="Label60.Font" type="System.Drawing.Font, System.Drawing">
+  <data name="Label63.Font" type="System.Drawing.Font, System.Drawing">
     <value>新細明體, 15.75pt</value>
   </data>
-  <data name="Label60.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+  <data name="Label63.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="Label60.Location" type="System.Drawing.Point, System.Drawing">
-    <value>7, 18</value>
+  <data name="Label63.Location" type="System.Drawing.Point, System.Drawing">
+    <value>245, 60</value>
   </data>
-  <data name="Label60.Size" type="System.Drawing.Size, System.Drawing">
-    <value>228, 27</value>
+  <data name="Label63.Size" type="System.Drawing.Size, System.Drawing">
+    <value>25, 27</value>
   </data>
-  <data name="Label60.TabIndex" type="System.Int32, mscorlib">
-    <value>138</value>
+  <data name="Label63.TabIndex" type="System.Int32, mscorlib">
+    <value>141</value>
   </data>
-  <data name="Label60.Text" xml:space="preserve">
-    <value>F1滾輪掀膜次數：</value>
+  <data name="Label63.Text" xml:space="preserve">
+    <value>0</value>
   </data>
-  <data name="&gt;&gt;Label60.Name" xml:space="preserve">
-    <value>Label60</value>
+  <data name="&gt;&gt;Label63.Name" xml:space="preserve">
+    <value>Label63</value>
   </data>
-  <data name="&gt;&gt;Label60.Type" xml:space="preserve">
+  <data name="&gt;&gt;Label63.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;Label60.Parent" xml:space="preserve">
+  <data name="&gt;&gt;Label63.Parent" xml:space="preserve">
+    <value>Panel2</value>
+  </data>
+  <data name="&gt;&gt;Label63.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="Panel2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 4</value>
+  </data>
+  <data name="Panel2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="Panel2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>607, 246</value>
+  </data>
+  <data name="Panel2.TabIndex" type="System.Int32, mscorlib">
+    <value>144</value>
+  </data>
+  <data name="&gt;&gt;Panel2.Name" xml:space="preserve">
+    <value>Panel2</value>
+  </data>
+  <data name="&gt;&gt;Panel2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel2.Parent" xml:space="preserve">
     <value>TabPage29</value>
   </data>
-  <data name="&gt;&gt;Label60.ZOrder" xml:space="preserve">
-    <value>5</value>
+  <data name="&gt;&gt;Panel2.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="TabPage29.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 29</value>
@@ -2857,7 +2881,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage29.Size" type="System.Drawing.Size, System.Drawing">
-    <value>576, 370</value>
+    <value>773, 371</value>
   </data>
   <data name="TabPage29.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -2877,96 +2901,6 @@
   <data name="&gt;&gt;TabPage29.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="Button20.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="Button20.Location" type="System.Drawing.Point, System.Drawing">
-    <value>256, 99</value>
-  </data>
-  <data name="Button20.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="Button20.Size" type="System.Drawing.Size, System.Drawing">
-    <value>124, 58</value>
-  </data>
-  <data name="Button20.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="Button20.Text" xml:space="preserve">
-    <value>關閉</value>
-  </data>
-  <data name="&gt;&gt;Button20.Name" xml:space="preserve">
-    <value>Button20</value>
-  </data>
-  <data name="&gt;&gt;Button20.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Button20.Parent" xml:space="preserve">
-    <value>TabPage30</value>
-  </data>
-  <data name="&gt;&gt;Button20.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="Button19.Location" type="System.Drawing.Point, System.Drawing">
-    <value>31, 102</value>
-  </data>
-  <data name="Button19.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="Button19.Size" type="System.Drawing.Size, System.Drawing">
-    <value>124, 58</value>
-  </data>
-  <data name="Button19.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
-  <data name="Button19.Text" xml:space="preserve">
-    <value>開啟</value>
-  </data>
-  <data name="&gt;&gt;Button19.Name" xml:space="preserve">
-    <value>Button19</value>
-  </data>
-  <data name="&gt;&gt;Button19.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Button19.Parent" xml:space="preserve">
-    <value>TabPage30</value>
-  </data>
-  <data name="&gt;&gt;Button19.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="Label67.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="Label67.Font" type="System.Drawing.Font, System.Drawing">
-    <value>新細明體, 20.25pt</value>
-  </data>
-  <data name="Label67.Location" type="System.Drawing.Point, System.Drawing">
-    <value>264, 30</value>
-  </data>
-  <data name="Label67.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 0, 4, 0</value>
-  </data>
-  <data name="Label67.Size" type="System.Drawing.Size, System.Drawing">
-    <value>120, 34</value>
-  </data>
-  <data name="Label67.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="Label67.Text" xml:space="preserve">
-    <value>Label67</value>
-  </data>
-  <data name="&gt;&gt;Label67.Name" xml:space="preserve">
-    <value>Label67</value>
-  </data>
-  <data name="&gt;&gt;Label67.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Label67.Parent" xml:space="preserve">
-    <value>TabPage30</value>
-  </data>
-  <data name="&gt;&gt;Label67.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="Label66.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2974,7 +2908,7 @@
     <value>新細明體, 20.25pt</value>
   </data>
   <data name="Label66.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 30</value>
+    <value>4, 9</value>
   </data>
   <data name="Label66.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 0, 4, 0</value>
@@ -2995,10 +2929,124 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Label66.Parent" xml:space="preserve">
-    <value>TabPage30</value>
+    <value>Panel3</value>
   </data>
   <data name="&gt;&gt;Label66.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Button20.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="Button20.Location" type="System.Drawing.Point, System.Drawing">
+    <value>236, 78</value>
+  </data>
+  <data name="Button20.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="Button20.Size" type="System.Drawing.Size, System.Drawing">
+    <value>124, 58</value>
+  </data>
+  <data name="Button20.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
+  </data>
+  <data name="Button20.Text" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="&gt;&gt;Button20.Name" xml:space="preserve">
+    <value>Button20</value>
+  </data>
+  <data name="&gt;&gt;Button20.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Button20.Parent" xml:space="preserve">
+    <value>Panel3</value>
+  </data>
+  <data name="&gt;&gt;Button20.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Label67.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="Label67.Font" type="System.Drawing.Font, System.Drawing">
+    <value>新細明體, 20.25pt</value>
+  </data>
+  <data name="Label67.Location" type="System.Drawing.Point, System.Drawing">
+    <value>244, 9</value>
+  </data>
+  <data name="Label67.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 0, 4, 0</value>
+  </data>
+  <data name="Label67.Size" type="System.Drawing.Size, System.Drawing">
+    <value>120, 34</value>
+  </data>
+  <data name="Label67.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="Label67.Text" xml:space="preserve">
+    <value>Label67</value>
+  </data>
+  <data name="&gt;&gt;Label67.Name" xml:space="preserve">
+    <value>Label67</value>
+  </data>
+  <data name="&gt;&gt;Label67.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Label67.Parent" xml:space="preserve">
+    <value>Panel3</value>
+  </data>
+  <data name="&gt;&gt;Label67.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="Button19.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 81</value>
+  </data>
+  <data name="Button19.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="Button19.Size" type="System.Drawing.Size, System.Drawing">
+    <value>124, 58</value>
+  </data>
+  <data name="Button19.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="Button19.Text" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="&gt;&gt;Button19.Name" xml:space="preserve">
+    <value>Button19</value>
+  </data>
+  <data name="&gt;&gt;Button19.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Button19.Parent" xml:space="preserve">
+    <value>Panel3</value>
+  </data>
+  <data name="&gt;&gt;Button19.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="Panel3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 4</value>
+  </data>
+  <data name="Panel3.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="Panel3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>621, 266</value>
+  </data>
+  <data name="Panel3.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;Panel3.Name" xml:space="preserve">
+    <value>Panel3</value>
+  </data>
+  <data name="&gt;&gt;Panel3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel3.Parent" xml:space="preserve">
+    <value>TabPage30</value>
+  </data>
+  <data name="&gt;&gt;Panel3.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="TabPage30.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 29</value>
@@ -3007,7 +3055,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage30.Size" type="System.Drawing.Size, System.Drawing">
-    <value>576, 370</value>
+    <value>773, 371</value>
   </data>
   <data name="TabPage30.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -3027,11 +3075,41 @@
   <data name="&gt;&gt;TabPage30.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
+  <data name="Label74.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="Label74.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="Label74.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 8</value>
+  </data>
+  <data name="Label74.Size" type="System.Drawing.Size, System.Drawing">
+    <value>73, 19</value>
+  </data>
+  <data name="Label74.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="Label74.Text" xml:space="preserve">
+    <value>B2數值:</value>
+  </data>
+  <data name="&gt;&gt;Label74.Name" xml:space="preserve">
+    <value>Label74</value>
+  </data>
+  <data name="&gt;&gt;Label74.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Label74.Parent" xml:space="preserve">
+    <value>Panel4</value>
+  </data>
+  <data name="&gt;&gt;Label74.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="Button22.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="Button22.Location" type="System.Drawing.Point, System.Drawing">
-    <value>297, 115</value>
+    <value>269, 40</value>
   </data>
   <data name="Button22.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -3052,13 +3130,37 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Button22.Parent" xml:space="preserve">
-    <value>TabPage32</value>
+    <value>Panel4</value>
   </data>
   <data name="&gt;&gt;Button22.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
+  </data>
+  <data name="TextBox3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>81, 1</value>
+  </data>
+  <data name="TextBox3.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 2, 3, 2</value>
+  </data>
+  <data name="TextBox3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 30</value>
+  </data>
+  <data name="TextBox3.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;TextBox3.Name" xml:space="preserve">
+    <value>TextBox3</value>
+  </data>
+  <data name="&gt;&gt;TextBox3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;TextBox3.Parent" xml:space="preserve">
+    <value>Panel4</value>
+  </data>
+  <data name="&gt;&gt;TextBox3.ZOrder" xml:space="preserve">
+    <value>2</value>
   </data>
   <data name="Button21.Location" type="System.Drawing.Point, System.Drawing">
-    <value>297, 76</value>
+    <value>269, 1</value>
   </data>
   <data name="Button21.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -3079,130 +3181,16 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Button21.Parent" xml:space="preserve">
-    <value>TabPage32</value>
+    <value>Panel4</value>
   </data>
   <data name="&gt;&gt;Button21.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="Label75.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="Label75.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="Label75.Location" type="System.Drawing.Point, System.Drawing">
-    <value>31, 119</value>
-  </data>
-  <data name="Label75.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 19</value>
-  </data>
-  <data name="Label75.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="Label75.Text" xml:space="preserve">
-    <value>B3數值:</value>
-  </data>
-  <data name="&gt;&gt;Label75.Name" xml:space="preserve">
-    <value>Label75</value>
-  </data>
-  <data name="&gt;&gt;Label75.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Label75.Parent" xml:space="preserve">
-    <value>TabPage32</value>
-  </data>
-  <data name="&gt;&gt;Label75.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="Btn_ITVB3.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="Btn_ITVB3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>216, 115</value>
-  </data>
-  <data name="Btn_ITVB3.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 2, 3, 2</value>
-  </data>
-  <data name="Btn_ITVB3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>75, 31</value>
-  </data>
-  <data name="Btn_ITVB3.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
-  </data>
-  <data name="Btn_ITVB3.Text" xml:space="preserve">
-    <value>設置</value>
-  </data>
-  <data name="&gt;&gt;Btn_ITVB3.Name" xml:space="preserve">
-    <value>Btn_ITVB3</value>
-  </data>
-  <data name="&gt;&gt;Btn_ITVB3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Btn_ITVB3.Parent" xml:space="preserve">
-    <value>TabPage32</value>
-  </data>
-  <data name="&gt;&gt;Btn_ITVB3.ZOrder" xml:space="preserve">
     <value>3</value>
-  </data>
-  <data name="TextBox4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>109, 115</value>
-  </data>
-  <data name="TextBox4.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 2, 3, 2</value>
-  </data>
-  <data name="TextBox4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 30</value>
-  </data>
-  <data name="TextBox4.TabIndex" type="System.Int32, mscorlib">
-    <value>6</value>
-  </data>
-  <data name="&gt;&gt;TextBox4.Name" xml:space="preserve">
-    <value>TextBox4</value>
-  </data>
-  <data name="&gt;&gt;TextBox4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;TextBox4.Parent" xml:space="preserve">
-    <value>TabPage32</value>
-  </data>
-  <data name="&gt;&gt;TextBox4.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="Label74.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="Label74.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="Label74.Location" type="System.Drawing.Point, System.Drawing">
-    <value>31, 82</value>
-  </data>
-  <data name="Label74.Size" type="System.Drawing.Size, System.Drawing">
-    <value>73, 19</value>
-  </data>
-  <data name="Label74.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
-  </data>
-  <data name="Label74.Text" xml:space="preserve">
-    <value>B2數值:</value>
-  </data>
-  <data name="&gt;&gt;Label74.Name" xml:space="preserve">
-    <value>Label74</value>
-  </data>
-  <data name="&gt;&gt;Label74.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;Label74.Parent" xml:space="preserve">
-    <value>TabPage32</value>
-  </data>
-  <data name="&gt;&gt;Label74.ZOrder" xml:space="preserve">
-    <value>5</value>
   </data>
   <data name="Btn_ITVB2.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="Btn_ITVB2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>216, 76</value>
+    <value>188, 1</value>
   </data>
   <data name="Btn_ITVB2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 2, 3, 2</value>
@@ -3223,34 +3211,118 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Btn_ITVB2.Parent" xml:space="preserve">
-    <value>TabPage32</value>
+    <value>Panel4</value>
   </data>
   <data name="&gt;&gt;Btn_ITVB2.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>4</value>
   </data>
-  <data name="TextBox3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>109, 76</value>
+  <data name="Label75.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
   </data>
-  <data name="TextBox3.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="Label75.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="Label75.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 44</value>
+  </data>
+  <data name="Label75.Size" type="System.Drawing.Size, System.Drawing">
+    <value>73, 19</value>
+  </data>
+  <data name="Label75.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="Label75.Text" xml:space="preserve">
+    <value>B3數值:</value>
+  </data>
+  <data name="&gt;&gt;Label75.Name" xml:space="preserve">
+    <value>Label75</value>
+  </data>
+  <data name="&gt;&gt;Label75.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Label75.Parent" xml:space="preserve">
+    <value>Panel4</value>
+  </data>
+  <data name="&gt;&gt;Label75.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="TextBox4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>81, 40</value>
+  </data>
+  <data name="TextBox4.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 2, 3, 2</value>
   </data>
-  <data name="TextBox3.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="TextBox4.Size" type="System.Drawing.Size, System.Drawing">
     <value>100, 30</value>
   </data>
-  <data name="TextBox3.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
+  <data name="TextBox4.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
   </data>
-  <data name="&gt;&gt;TextBox3.Name" xml:space="preserve">
-    <value>TextBox3</value>
+  <data name="&gt;&gt;TextBox4.Name" xml:space="preserve">
+    <value>TextBox4</value>
   </data>
-  <data name="&gt;&gt;TextBox3.Type" xml:space="preserve">
+  <data name="&gt;&gt;TextBox4.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;TextBox3.Parent" xml:space="preserve">
+  <data name="&gt;&gt;TextBox4.Parent" xml:space="preserve">
+    <value>Panel4</value>
+  </data>
+  <data name="&gt;&gt;TextBox4.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="Btn_ITVB3.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="Btn_ITVB3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>188, 40</value>
+  </data>
+  <data name="Btn_ITVB3.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 2, 3, 2</value>
+  </data>
+  <data name="Btn_ITVB3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 31</value>
+  </data>
+  <data name="Btn_ITVB3.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="Btn_ITVB3.Text" xml:space="preserve">
+    <value>設置</value>
+  </data>
+  <data name="&gt;&gt;Btn_ITVB3.Name" xml:space="preserve">
+    <value>Btn_ITVB3</value>
+  </data>
+  <data name="&gt;&gt;Btn_ITVB3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Btn_ITVB3.Parent" xml:space="preserve">
+    <value>Panel4</value>
+  </data>
+  <data name="&gt;&gt;Btn_ITVB3.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="Panel4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 4</value>
+  </data>
+  <data name="Panel4.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="Panel4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>523, 280</value>
+  </data>
+  <data name="Panel4.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="&gt;&gt;Panel4.Name" xml:space="preserve">
+    <value>Panel4</value>
+  </data>
+  <data name="&gt;&gt;Panel4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel4.Parent" xml:space="preserve">
     <value>TabPage32</value>
   </data>
-  <data name="&gt;&gt;TextBox3.ZOrder" xml:space="preserve">
-    <value>7</value>
+  <data name="&gt;&gt;Panel4.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="TabPage32.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 29</value>
@@ -3259,7 +3331,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage32.Size" type="System.Drawing.Size, System.Drawing">
-    <value>576, 370</value>
+    <value>773, 371</value>
   </data>
   <data name="TabPage32.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -11103,7 +11175,7 @@
     <value>NoControl</value>
   </data>
   <data name="LblMessage3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>-62, 70</value>
+    <value>-61, 70</value>
   </data>
   <data name="LblMessage3.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 0, 4, 0</value>
@@ -11142,7 +11214,7 @@
     <value>NoControl</value>
   </data>
   <data name="LblStation3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>-126, 70</value>
+    <value>-125, 70</value>
   </data>
   <data name="LblStation3.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 0, 4, 0</value>
@@ -13185,7 +13257,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 612</value>
+    <value>1560, 609</value>
   </data>
   <data name="TabPage3.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -13239,7 +13311,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 612</value>
+    <value>1560, 609</value>
   </data>
   <data name="TabPage1.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -13290,7 +13362,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 612</value>
+    <value>1560, 609</value>
   </data>
   <data name="TabPage4.TabIndex" type="System.Int32, mscorlib">
     <value>11</value>
@@ -13650,7 +13722,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 612</value>
+    <value>1560, 609</value>
   </data>
   <data name="TabPage5.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -13677,7 +13749,7 @@
     <value>新細明體, 20.25pt, style=Bold</value>
   </data>
   <data name="Label83.Location" type="System.Drawing.Point, System.Drawing">
-    <value>729, 52</value>
+    <value>1075, 56</value>
   </data>
   <data name="Label83.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 0, 4, 0</value>
@@ -13707,7 +13779,7 @@
     <value>新細明體, 13.8pt</value>
   </data>
   <data name="rtbDetail.Location" type="System.Drawing.Point, System.Drawing">
-    <value>528, 91</value>
+    <value>873, 95</value>
   </data>
   <data name="rtbDetail.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -13734,7 +13806,7 @@
     <value>1</value>
   </data>
   <data name="DateTimePicker1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>528, 4</value>
+    <value>873, 8</value>
   </data>
   <data name="DateTimePicker1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -13757,44 +13829,44 @@
   <data name="&gt;&gt;DateTimePicker1.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="ListView1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="ColumnHeader1.Text" xml:space="preserve">
     <value>ID</value>
   </data>
   <data name="ColumnHeader1.Width" type="System.Int32, mscorlib">
-    <value>66</value>
+    <value>130</value>
   </data>
   <data name="ColumnHeader2.Text" xml:space="preserve">
     <value>BarCode</value>
   </data>
   <data name="ColumnHeader2.Width" type="System.Int32, mscorlib">
-    <value>70</value>
+    <value>113</value>
   </data>
   <data name="ColumnHeader3.Text" xml:space="preserve">
     <value>Zone</value>
   </data>
   <data name="ColumnHeader3.Width" type="System.Int32, mscorlib">
-    <value>46</value>
+    <value>103</value>
   </data>
   <data name="ColumnHeader4.Text" xml:space="preserve">
     <value>Code</value>
   </data>
   <data name="ColumnHeader4.Width" type="System.Int32, mscorlib">
-    <value>48</value>
+    <value>74</value>
   </data>
   <data name="ColumnHeader5.Text" xml:space="preserve">
     <value>Date</value>
   </data>
   <data name="ColumnHeader5.Width" type="System.Int32, mscorlib">
-    <value>84</value>
+    <value>100</value>
   </data>
   <data name="ColumnHeader6.Text" xml:space="preserve">
     <value>Time</value>
   </data>
   <data name="ColumnHeader6.Width" type="System.Int32, mscorlib">
     <value>68</value>
+  </data>
+  <data name="ListView1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Left</value>
   </data>
   <data name="ListView1.Items" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
@@ -13825,13 +13897,13 @@
 </value>
   </data>
   <data name="ListView1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 4</value>
+    <value>0, 0</value>
   </data>
   <data name="ListView1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
   <data name="ListView1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>515, 593</value>
+    <value>864, 609</value>
   </data>
   <data name="ListView1.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -13855,7 +13927,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPageErrorLog.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 612</value>
+    <value>1560, 609</value>
   </data>
   <data name="TabPageErrorLog.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
@@ -16864,7 +16936,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 612</value>
+    <value>1560, 609</value>
   </data>
   <data name="TabPage2.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
@@ -18745,7 +18817,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage12.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 612</value>
+    <value>1560, 609</value>
   </data>
   <data name="TabPage12.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
@@ -19453,7 +19525,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage31.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 612</value>
+    <value>1560, 609</value>
   </data>
   <data name="TabPage31.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
@@ -19597,7 +19669,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage7.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -19648,7 +19720,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="TabPage8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage8.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -19702,7 +19774,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage14.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage14.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -19756,7 +19828,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage15.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage15.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -19810,7 +19882,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage16.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage16.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -19864,7 +19936,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage17.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage17.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -19918,7 +19990,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage18.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage18.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -19972,7 +20044,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage19.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage19.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
@@ -20026,7 +20098,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage20.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage20.TabIndex" type="System.Int32, mscorlib">
     <value>9</value>
@@ -20080,7 +20152,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage21.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage21.TabIndex" type="System.Int32, mscorlib">
     <value>10</value>
@@ -20134,7 +20206,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage22.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage22.TabIndex" type="System.Int32, mscorlib">
     <value>11</value>
@@ -20188,7 +20260,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage23.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage23.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
@@ -20242,7 +20314,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage24.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage24.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
@@ -20296,7 +20368,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage25.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage25.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
@@ -20350,7 +20422,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage26.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage26.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
@@ -20404,7 +20476,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage27.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage27.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
@@ -20458,7 +20530,7 @@
     <value>3, 2, 3, 2</value>
   </data>
   <data name="TabPage28.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1166, 267</value>
+    <value>1560, 270</value>
   </data>
   <data name="TabPage28.TabIndex" type="System.Int32, mscorlib">
     <value>17</value>

@@ -242,4 +242,7 @@
 
     Public Paste_Press As Boolean   '2026/06/17 Elliott 貼膠後用POM壓Mylar膜
     Public Paste_Press_Temp As String
+
+    Public Beep_Stop_5_Min As Boolean   '2026/02/04 Elliott
+    Public Beep_ReChk As Boolean        '2026/02/04 Elliott
 End Module

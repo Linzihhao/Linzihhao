@@ -256,7 +256,7 @@ Public Class RecipeSetting
                     WriteINI("Recipe", "A1ClapBoard", Chb_A1ClapBoard.Checked, AppPath & "\Parameter\" & fileName & ".ini")
                     WriteINI("Recipe", "Lift_Mylar", ChB_Lift_Mylar.Checked, AppPath & "\Parameter\" & fileName & ".ini")
                     WriteINI("Recipe", "GClapBoard", Chb_GClapBoard.Checked, AppPath & "\Parameter\" & fileName & ".ini")
-                    WriteINI("Recipe", "Weight", NumericUpDown2.Value, AppPath & "\Parameter\" & fileName & ".ini")
+                    WriteINI("Recipe", "Weight", NumericUpDown8.Value, AppPath & "\Parameter\" & fileName & ".ini")
                     If Chb_7mmTape.Checked = True Then
                         WriteINI("Recipe", "TapeSize", "7", AppPath & "\Parameter\" & fileName & ".ini")
                     Else
@@ -331,14 +331,15 @@ Public Class RecipeSetting
             'NumericUpDown7.Maximum = 270
 
         End If
-        NumericUpDown7.Value = CB_RecipeWidth.Text - 10 '2022/06/15 Elliott
-        If NumericUpDown3.Value = "2" Then '2022/07/26 Elliott
-            NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - NumericUpDown5.Value) / 2
-        ElseIf NumericUpDown3.Value = "3" Then
-            NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - 2 * NumericUpDown5.Value) / 3
-        Else
-            NumericUpDown4.Value = NumericUpDown7.Value - NumericUpDown6.Value
-        End If
+        '2026/02/04 Elliott Mark
+        'NumericUpDown7.Value = CB_RecipeWidth.Text - 10 '2022/06/15 Elliott
+        'If NumericUpDown3.Value = "2" Then '2022/07/26 Elliott
+        '    NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - NumericUpDown5.Value) / 2
+        'ElseIf NumericUpDown3.Value = "3" Then
+        '    NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - 2 * NumericUpDown5.Value) / 3
+        'Else
+        '    NumericUpDown4.Value = NumericUpDown7.Value - NumericUpDown6.Value
+        'End If
 
     End Sub
     '2022/06/16 Elliott
@@ -462,13 +463,14 @@ Public Class RecipeSetting
             CB_RecipeWidth.Text = "270"
             'CB_GuideWidth.Text = "100"
         End If
-        If NumericUpDown3.Value = "2" Then '2022/07/26 Elliott
-            NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - NumericUpDown5.Value) / 2
-        ElseIf NumericUpDown3.Value = "3" Then
-            NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - 2 * NumericUpDown5.Value) / 3
-        Else
-            NumericUpDown4.Value = NumericUpDown7.Value - NumericUpDown6.Value
-        End If
+        '2026/02/04 Elliott Mark
+        'If NumericUpDown3.Value = "2" Then '2022/07/26 Elliott
+        '    NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - NumericUpDown5.Value) / 2
+        'ElseIf NumericUpDown3.Value = "3" Then
+        '    NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - 2 * NumericUpDown5.Value) / 3
+        'Else
+        '    NumericUpDown4.Value = NumericUpDown7.Value - NumericUpDown6.Value
+        'End If
     End Sub
 
     Private Sub ComboBox2_SelectedIndexChanged(sender As Object, e As EventArgs) Handles CB_GuideWidth.SelectedIndexChanged
@@ -486,13 +488,14 @@ Public Class RecipeSetting
             NumericUpDown5.Enabled = False
             NumericUpDown5.Value = 0
         End If
-        If NumericUpDown3.Value = "2" Then '2022/07/26 Elliott
-            NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - NumericUpDown5.Value) / 2
-        ElseIf NumericUpDown3.Value = "3" Then
-            NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - 2 * NumericUpDown5.Value) / 3
-        Else
-            NumericUpDown4.Value = NumericUpDown7.Value - NumericUpDown6.Value
-        End If
+        '2026/02/04 Elliott Mark
+        'If NumericUpDown3.Value = "2" Then '2022/07/26 Elliott
+        '    NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - NumericUpDown5.Value) / 2
+        'ElseIf NumericUpDown3.Value = "3" Then
+        '    NumericUpDown4.Value = ((NumericUpDown7.Value - NumericUpDown6.Value) - 2 * NumericUpDown5.Value) / 3
+        'Else
+        '    NumericUpDown4.Value = NumericUpDown7.Value - NumericUpDown6.Value
+        'End If
     End Sub
 
     Private Sub NumericUpDown5_ValueChanged(sender As Object, e As EventArgs) Handles NumericUpDown5.ValueChanged
@@ -544,19 +547,20 @@ Public Class RecipeSetting
     End Sub
 
     Private Sub Chb_A1ClapBoard_CheckedChanged(sender As Object, e As EventArgs) Handles Chb_A1ClapBoard.CheckedChanged
-        If RecipeSettingShownState = True Then
-            If Chb_A1ClapBoard.Checked = True Then
-                'Chb_A1NoClapBoard.Checked = False
-                ChB_Lift_Mylar.Checked = False
-                Chb_GClapBoard.Checked = True
-            Else
-                Chb_GClapBoard.Checked = False
-                'Chb_A1NoClapBoard.Checked = True
-            End If
-        End If
+        'If RecipeSettingShownState = True Then
+        '    If Chb_A1ClapBoard.Checked = True Then
+        '        'Chb_A1NoClapBoard.Checked = False
+        '        ChB_Lift_Mylar.Checked = False
+        '        Chb_GClapBoard.Checked = True
+        '    Else
+        '        Chb_GClapBoard.Checked = False
+        '        'Chb_A1NoClapBoard.Checked = True
+        '    End If
+        'End If
     End Sub
 
     Private Sub Chb_A1NoClapBoard_CheckedChanged(sender As Object, e As EventArgs) Handles Chb_A1NoClapBoard.CheckedChanged
+        Chb_A1NoClapBoard.Checked = True
         'If RecipeSettingShownState = True Then
         '    If Chb_A1NoClapBoard.Checked = True Then
         '        Chb_A1ClapBoard.Checked = False
@@ -567,6 +571,7 @@ Public Class RecipeSetting
     End Sub
 
     Private Sub ChB_Lift_Mylar_CheckedChanged(sender As Object, e As EventArgs) Handles ChB_Lift_Mylar.CheckedChanged
+        ChB_Lift_Mylar.Checked = True
         'If RecipeSettingShownState = True Then
         '    If ChB_Lift_Mylar.Checked = True Then
         '        ChB_NoLift_Mylar.Checked = False
@@ -618,13 +623,14 @@ Public Class RecipeSetting
     End Sub
 
     Private Sub Chb_7mmTape_CheckedChanged(sender As Object, e As EventArgs) Handles Chb_7mmTape.CheckedChanged
-        If RecipeSettingShownState = True Then
-            If Chb_7mmTape.Checked = True Then
-                Chb_10mmTape.Checked = False
-            Else
-                Chb_10mmTape.Checked = True
-            End If
-        End If
+        Chb_7mmTape.Checked = True
+        'If RecipeSettingShownState = True Then
+        '    If Chb_7mmTape.Checked = True Then
+        '        Chb_10mmTape.Checked = False
+        '    Else
+        '        Chb_10mmTape.Checked = True
+        '    End If
+        'End If
     End Sub
 
     Private Sub Chb_10mmTape_CheckedChanged(sender As Object, e As EventArgs) Handles Chb_10mmTape.CheckedChanged

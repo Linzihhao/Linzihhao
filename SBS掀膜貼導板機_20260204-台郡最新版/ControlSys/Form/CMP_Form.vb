@@ -22,8 +22,8 @@ Public Class CMP_Form
         'FuncFlag.CMPForm = True
         'For i = 0 To AxisIndex.Total - 1           '2018/08/30 軸控參數頁面號碼
         For i = 0 To AxisIndex.Total - 1    '2020/11/05 Rex 軸控參數頁面號碼
-            'TabControl1.TabPages.Item(i).Text = DMCard(NodeType.ServoIdx).AxisName(i).Name
-            'TAxistemp = DMCard(NodeType.ServoIdx).AxisName(i)
+            TabControl1.TabPages.Item(i).Text = DMCard(NodeType.ServoIdx).AxisName(i).Name
+            TAxistemp = DMCard(NodeType.ServoIdx).AxisName(i)
             LD_Params2(i)                   '2020/11/05 Rex
             'LD_Params(i)
             '
@@ -35,10 +35,10 @@ Public Class CMP_Form
         ReflashIOName()     '2022/08/05 Rex
         'ReflashOutPut()       '2022/10/13 Elliott
 
-        'If Software = 2 Then
-        Timer1.Interval = 50
-        Timer1.Enabled = True
-        'End If
+        If Software = 2 Then
+            Timer1.Interval = 50
+            Timer1.Enabled = True
+        End If
 
     End Sub
 
@@ -390,27 +390,25 @@ Public Class CMP_Form
                     For Each NumCtrl As Windows.Forms.Control In Control.Controls
                         'Search NumericUpDown Controls
                         If NumCtrl.GetType Is GetType(NumericUpDown) Then
-
                             Dim NumItem As NumericUpDown = NumCtrl
                             Dim GBIndex As Integer = PosIdx     '2020/12/04 Rex
                             Dim NumIndex As Integer = (NumItem.TabIndex - 1) Mod 5 + 1
 
                             Select Case NumIndex
                                 Case 1
-
-                                    If TargetAxis.Now_POS <= NumItem.Maximum Then       '2021/07/06-1 Rex
-                                        If JogMode = True Then
+                                    If JogMode = True Then
+                                        If TargetAxis.Now_POS <= NumItem.Maximum Then       '2021/07/06-1 Rex
                                             NumItem.Value = TargetAxis.Now_POS
-                                        End If
                                             TargetAxis.CMP_POS(GBIndex) = NumItem.Value
                                             TargetAxis.POS_Param(GBIndex).Drst = TargetAxis.CMP_POS(GBIndex)
 
                                             WriteINI(DMCard(NodeType.ServoIdx).AxisName(TPIndex).Name, "POS" & (GBIndex).ToString & "", NumItem.Value, Filename)
-                                    Else
-                                        MsgBox("Position is over the Limit!")
-                                        Exit Select
+                                        Else
+                                            MsgBox("Position is over the Limit!")
+                                            Exit Select
+                                        End If
+                                        'NumItem.Value = TargetAxis.Now_POS                 '2021/07/06-1 Rex remark
                                     End If
-                                    'NumItem.Value = TargetAxis.Now_POS                 '2021/07/06-1 Rex remark
 
                                 Case 2
                                     TargetAxis.POS_Param(GBIndex).StrVel = NumItem.Value
@@ -507,7 +505,6 @@ Public Class CMP_Form
 
     End Sub
     Private Sub Timer1_Elapsed(sender As Object, e As Timers.ElapsedEventArgs) Handles Timer1.Elapsed
-
         'LightShow(False, True, False, False, False)
         'If Check.SafeDoor = 1 Then
         '    If DMCard(NodeType.IOIdx).D_IN.Status_B(137) = True Or DMCard(NodeType.IOIdx).D_IN.Status_B(138) = True Or _
@@ -637,7 +634,7 @@ Public Class CMP_Form
 
         Catch ex As Exception
             'Do nothing
-            'TabControl1.SelectedIndex = 0       '2021/06/20-1 Rex
+            TabControl1.SelectedIndex = 0       '2021/06/20-1 Rex
         End Try
         'Next
 
@@ -786,6 +783,7 @@ Public Class CMP_Form
         If TabControl1.SelectedIndex > 0 Then
             TabControl1.SelectedIndex -= 1
         Else
+            'TabControl1.SelectedIndex = AxisIndex.Total - 1
             TabControl1.SelectedIndex = AxisIndex.Total - 1         '2020/11/05 Rex
         End If
         ReflashIOName()     '2022/08/05 Rex
@@ -794,21 +792,8 @@ Public Class CMP_Form
     Private Sub TabControl1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles TabControl1.SelectedIndexChanged
         '2021/06/20-1 Rex
         If btn_JogMode.Text = "Jog On" Then btn_JogMode.PerformClick()
-
         '***********************************
         ReflashIOName()     '2022/08/05 Rex
-
-        For Each Control As Windows.Forms.Control In Me.TabControl1.TabPages.Item(TabControl1.SelectedIndex).Controls.Item(0).Controls
-            'Search TableLayoutPanel Controls
-            If Control.GetType Is GetType(GroupBox) And Control.TabIndex = 1 Then
-                For Each Ctrl As Windows.Forms.Control In Control.Controls
-                    If Ctrl.GetType Is GetType(ComboBox) Then
-                        Dim CboCtrl As ComboBox = Ctrl
-                        PosIdx = CboCtrl.SelectedIndex + 1
-                    End If
-                Next
-            End If
-        Next
 
     End Sub
 
@@ -1246,7 +1231,23 @@ Public Class CMP_Form
         Next
     End Sub
 
-    Private Sub Timer2_Tick(sender As Object, e As EventArgs) Handles Timer2.Tick
-        TextBox1.Text = PosIdx
+    Private Sub Button36_Click(sender As Object, e As EventArgs) Handles Button36.Click
+        If PDData.RecipeLength >= 250 Then
+            DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2A).SA_1.Drst = DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2A).POS_Param(2).Drst + (PDData.RecipeLength - 250) * ServoPulse - _
+            (B2_Offset * ServoPulse)
+        Else
+            DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2A).SA_1.Drst = DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2A).POS_Param(2).Drst - Math.Abs(PDData.RecipeLength - 250) * ServoPulse + _
+            (B2_Offset * ServoPulse)
+        End If
+    End Sub
+
+    Private Sub Button39_Click(sender As Object, e As EventArgs) Handles Button39.Click
+        If PDData.RecipeLength >= 250 Then
+            DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3A).SA_1.Drst = DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3A).POS_Param(2).Drst + (PDData.RecipeLength - 250) * ServoPulse - _
+            (B3_Offset * ServoPulse)
+        Else
+            DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3A).SA_1.Drst = DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3A).POS_Param(2).Drst - Math.Abs(PDData.RecipeLength - 250) * ServoPulse + _
+            (B3_Offset * ServoPulse)
+        End If
     End Sub
 End Class

@@ -1005,13 +1005,20 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         '    Can_EndBatch = False
                         '    EndBatch = False
                     ElseIf B2.Finished = False And B3.Finished = False And B11.Now_Runing = False And _
-                        B12.Now_Runing = False And (E1.Finished = True Or E2.Finished = True Or _
-                        DMCard(NodeType.IOIdx).D_IN.Status_B(39) = False Or DMCard(NodeType.IOIdx).D_IN.Status_B(99) = False) And _
-                    B2.ProductIn = False And B3.ProductIn = False And B2_Lift_Mylar_Error = False And B3_Lift_Mylar_Error = False And Lift_Mylar_Error = False And _
+                        B12.Now_Runing = False And (E1.Finished = True Or E2.Finished = True) And _
+                                            B2.ProductIn = False And B3.ProductIn = False And B2_Lift_Mylar_Error = False And B3_Lift_Mylar_Error = False And Lift_Mylar_Error = False And _
                     B11.Now_Picking = False And B12.Now_Picking = False And A2.Now_Picking = False Then
                         If B11.Run_Step = 0 And B12.Run_Step = 0 And A2.Run_Step = 0 And A1.Run_Step = 0 Then
                             MainRun.Run_Step = -100
                             Finished_Work = True
+                        End If
+                    End If
+                    If B2.Finished = False And B3.Finished = True And B11.Now_Runing = False And B12.Now_Runing = False And E1.Finished = True And B2.ProductIn = False And _
+                        B3_Lift_Mylar_Error = False And Lift_Mylar_Error = False And B11.Now_Picking = False And B12.Now_Picking = False And A2.Now_Picking = False Then
+                        If B11.Run_Step = 0 And B12.Run_Step = 0 And A2.Run_Step = 0 And A1.Run_Step = 0 Then
+                            Finished_Work = True
+                            Can_EndBatch = True
+                            EndBatch = True
                         End If
                     End If
                 Else
@@ -1177,7 +1184,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
 
         If MainRun.Run_Step <> 996 And MainRun.Run_Step <> 995 Then
             If DMCard(NodeType.IOIdx).D_IN.Status_B(4) = False Then '程式鑰匙
-                If FuncFlag.StopClick = True Or DMCard(NodeType.IOIdx).D_IN.Status_B(2) = True And DMCard(NodeType.IOIdx).D_IN.Status_B(4) = False Then '停止鈕
+                If FuncFlag.StopClick = True Or DMCard(NodeType.IOIdx).D_IN.Status_B(2) = True And DMCard(NodeType.IOIdx).D_IN.Status_B(4) = False And (Finished_Work = False And Not_TakeOut_Product = False) Then '停止鈕
                     'If Run_State = 3 Or DMCard(NodeType.IOIdx).D_IN.Status_B(2) = True Then '停止鈕
 
                     DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = False 'A1入料區料匣馬達正轉 DO_08 OFF
@@ -1270,6 +1277,12 @@ Public ModClient2 As New ModbusClient '2022/08/29
             TowerLightSign(NodeType.IOIdx).SignTowerReflash(CardNo, 0)            '2020/09/11 Rex 三色塔燈更新
         End If
 
+        'LoadCell傳值指令
+        '2025/09/15 Elliott
+        'If LoadCell.IsOpen = True Then
+        '    SendToLoadCell() '傳送取值指令至LoadCell
+        'End If
+
         Select Case MainRun.Run_Step
 
             Case -100 '系統重置設定
@@ -1347,7 +1360,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         B3_Lift_Mylar_Error = False    '2025/03/17 Elliott
                         B3.ProductIn = False    '2025/03/19 Elliott
                 End Select
-                
+
 
                 '所有站別初始化狀態復原
                 A1_initial_finished = False
@@ -1680,13 +1693,14 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         If Check.F1_CanWork = 1 Then F1_Run()
                         If Check.F2_CanWork = 1 Then F2_Run()
                         If Check.G1_CanWork = 1 Then G1_Run()
-                        If Check.G2_CanWork = 1 Then G2_Run()
+                        If Check.D1_CanWork = 1 Then G2_Run()
 
                         MainRun.Run_Step = -90
                     End If
                 Else
                     MainRun.Run_Step = 10
                 End If
+
 
             Case 10 'A1 Run
                 If Check.A1_CanWork = 1 Then
@@ -2068,6 +2082,13 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 StartLight_Flash(True, True)
                 ResetLight_Flash(False, False)
                 StopLight_Flash(True)
+
+                '2026/02/04 Elliott
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(2) = True Or FuncFlag.StopClick = True Then
+                    Beep_Stop_5_Min = True
+                End If
+                '
+
                 If DMCard(NodeType.IOIdx).D_IN.Status_B(4) = False Then '程式鑰匙
                     If Run_State = 1 Or FuncFlag.ResetClick = True Or DMCard(NodeType.IOIdx).D_IN.Status_B(1) = True Then '復歸鈕 '2015/2/4
                         'If Homing_Pass = True Then
@@ -2081,6 +2102,28 @@ Public ModClient2 As New ModbusClient '2022/08/29
                             Temp_Run_State = 0
                             DMCard(NodeType.IOIdx).D_OUT.Status_B(6) = False
                             FuncFlag.ResetClick = False
+
+                            Beep_ReChk = True     '2026/02/04 Elliott
+
+                            '2026/02/04 Elliott
+                            If B11.Run_Step = -60 Then
+                                B11.Run_Step = -70
+                            End If
+                            If B12.Run_Step = -60 Then
+                                B12.Run_Step = -70
+                            End If
+                            If B3.Run_Step = -85 Then
+                                B3.Run_Step = -90
+                            End If
+                            If B2.Run_Step = -85 Then
+                                B2.Run_Step = -90
+                            End If
+                            If F1.Run_Step = -50 Then
+                                F1.Run_Step = -55
+                            End If
+                            If F2.Run_Step = -50 Then
+                                F2.Run_Step = -55
+                            End If
                         End If
                     End If
 
@@ -2123,6 +2166,8 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         Temp_Run_State = 0
                         FuncFlag.CloseForm = False
                         FuncFlag.ResetClick = False
+
+
 
                         '2024/03/27 計時器繼續計時
                         Select Case FuncFlag.LineActive
@@ -3442,7 +3487,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 15 '[判斷]A1入料區料匣有無料檢知 OR 有無料檢知ByPass
-                If A1.Can_Work = True Then
+                If A1.Can_Work = True And B11.Now_Runing = False And B12.Now_Runing = False Then
                     If FuncFlag.A1ClapBoardMode = 1 Then
                         If DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Or B3_Lift_Mylar_Error = True Or B2_Lift_Mylar_Error = True Then
                             A1.Run_Step = 17
@@ -3772,249 +3817,256 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     End If
 
             Case 39 '[判斷]偶數執行B12或B11
-                    Select Case FuncFlag.LineActive
-                        Case Flag.RunType.TwinLine
-                            If FuncFlag.A1ClapBoardMode = 1 Then
-                                If PD_Count < 5 Then
-                                    If B3.Finished = False And B3.Run_Step = 0 Then
-                                        A1.Run_Step = 40
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-                                    If B2.Finished = False And B2.Run_Step = 0 Then
-                                        A1.Run_Step = 45
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-                                Else
-                                    If B3.Finished = True And B3.Run_Step = 0 And HelpB11 = True Then
-                                        B11.NeedHelp = True
-                                        B12.NeedHelp = False
-                                        HelpB11 = False
-                                        HelpB12 = True
-                                        A1.Run_Step = 40
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-                                    If B2.Finished = True And B2.Run_Step = 0 And HelpB12 = True Then
-                                        B11.NeedHelp = False
-                                        B12.NeedHelp = True
-                                        HelpB11 = True
-                                        HelpB12 = False
-                                        A1.Run_Step = 45
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(14) = False Then
+                    A1.Run_Step = 0
+                    T(10).Count = 0
+                    Exit select
+                End If
+                Select Case FuncFlag.LineActive
+                    Case Flag.RunType.TwinLine
+                        If FuncFlag.A1ClapBoardMode = 1 Then
+                            If PD_Count < 5 Then
+                                If B3.Finished = False And B3.Run_Step = 0 Then
+                                    A1.Run_Step = 40
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
+                                If B2.Finished = False And B2.Run_Step = 0 Then
+                                    A1.Run_Step = 45
+                                    T(10).Count = 0
+                                    Exit Select
                                 End If
                             Else
-                                'If PD_Count < 3 Then
-                                '    If B3.Finished = False And B3.Run_Step = 0 And B11.Now_Picking = False And B11.Now_Runing = False Then
-                                '        A1.Run_Step = 40
-                                '        T(10).Count = 0
-                                '        Exit Select
-                                '    End If
-                                '    If B2.Finished = False And B2.Run_Step = 0 And B12.Now_Picking = False And B12.Now_Runing = False Then
-                                '        A1.Run_Step = 45
-                                '        T(10).Count = 0
-                                '        Exit Select
-                                '    End If
-                                'Else
-                                If A1_Wait = False Then
-                                    '2025/03/18 Elliott
-                                    If B3_Lift_Mylar_Error = True And B3.ProductIn = True And B3.Finished = True Then
-                                        A1.Run_Step = 40
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-                                    If B2_Lift_Mylar_Error = True And B2.ProductIn = True And B2.Finished = True Then
-                                        A1.Run_Step = 45
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-                                    'If B3.Now_Runing = False And B3.Finished = True And B2.Now_Runing = True And B3.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
-                                    If B3.Now_Runing = False And B3.Finished = True And B3.ProductIn = True And B2.ProductIn = True And B2.Now_Runing = True And B3.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
-                                        B11.NeedHelp = True
-                                        B12.NeedHelp = False
-                                        HelpB11 = False
-                                        HelpB12 = True
-                                        A1.Run_Step = 40
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-                                    'If B2.Now_Runing = False And B2.Finished = True And B3.Now_Runing = True And B2.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
-                                    If B2.Now_Runing = False And B2.Finished = True And B2.ProductIn = True And B3.ProductIn = True And B3.Now_Runing = True And B2.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
-                                        B11.NeedHelp = False
-                                        B12.NeedHelp = True
-                                        HelpB11 = True
-                                        HelpB12 = False
-                                        A1.Run_Step = 45
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-                                    'If B3.Now_Runing = False And B3.Finished = True And B2.Now_Runing = False And B2.Finished = True And B3.Run_Step = 0 And B2.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
-                                    If B3.Now_Runing = False And B3.Finished = True And B2.Now_Runing = False And B2.Finished = True And B3.Run_Step = 0 And B2.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
-                                        B11.NeedHelp = True
-                                        B12.NeedHelp = False
-                                        HelpB11 = False
-                                        HelpB12 = True
-                                        A1.Run_Step = 40
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-                                    If B3.Finished = False And B3.ProductIn = False And B3.Run_Step = 0 And B11.Now_Picking = False And B11.Now_Runing = False Then
-                                        A1.Run_Step = 40
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-                                    If B2.Finished = False And B2.ProductIn = False And B2.Run_Step = 0 And B12.Now_Picking = False And B12.Now_Runing = False Then
-                                        A1.Run_Step = 45
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-
-                                Else
-                                    If B3.Finished = True And B3.Run_Step = 0 And HelpB11 = True Then
-                                        B11.NeedHelp = True
-                                        B12.NeedHelp = False
-                                        HelpB11 = False
-                                        HelpB12 = True
-                                        A1.Run_Step = 40
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
-                                    If B2.Finished = True And B2.Run_Step = 0 And HelpB12 = True Then
-                                        B11.NeedHelp = False
-                                        B12.NeedHelp = True
-                                        HelpB11 = True
-                                        HelpB12 = False
-                                        A1.Run_Step = 45
-                                        T(10).Count = 0
-                                        Exit Select
-                                    End If
+                                If B3.Finished = True And B3.Run_Step = 0 And HelpB11 = True Then
+                                    B11.NeedHelp = True
+                                    B12.NeedHelp = False
+                                    HelpB11 = False
+                                    HelpB12 = True
+                                    A1.Run_Step = 40
+                                    T(10).Count = 0
+                                    Exit Select
                                 End If
-                                'End If
-
+                                If B2.Finished = True And B2.Run_Step = 0 And HelpB12 = True Then
+                                    B11.NeedHelp = False
+                                    B12.NeedHelp = True
+                                    HelpB11 = True
+                                    HelpB12 = False
+                                    A1.Run_Step = 45
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
                             End If
+                        Else
+                            'If PD_Count < 3 Then
+                            '    If B3.Finished = False And B3.Run_Step = 0 And B11.Now_Picking = False And B11.Now_Runing = False Then
+                            '        A1.Run_Step = 40
+                            '        T(10).Count = 0
+                            '        Exit Select
+                            '    End If
+                            '    If B2.Finished = False And B2.Run_Step = 0 And B12.Now_Picking = False And B12.Now_Runing = False Then
+                            '        A1.Run_Step = 45
+                            '        T(10).Count = 0
+                            '        Exit Select
+                            '    End If
+                            'Else
+                            If A1_Wait = False Then
+                                '2025/03/18 Elliott
+                                If B3_Lift_Mylar_Error = True And B3.ProductIn = True And B3.Finished = True Then
+                                    A1.Run_Step = 40
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
+                                If B2_Lift_Mylar_Error = True And B2.ProductIn = True And B2.Finished = True Then
+                                    A1.Run_Step = 45
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
+                                'If B3.Now_Runing = False And B3.Finished = True And B2.Now_Runing = True And B3.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
+                                'If B3.Now_Runing = False And B3.Finished = True And B3.ProductIn = True And B2.ProductIn = True And B2.Now_Runing = True And B3.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
+                                If B3.Now_Runing = False And B3.Finished = True And B2.ProductIn = True And B2.Now_Runing = True And B3.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
+                                    B11.NeedHelp = True
+                                    B12.NeedHelp = False
+                                    HelpB11 = False
+                                    HelpB12 = True
+                                    A1.Run_Step = 40
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
+                                'If B2.Now_Runing = False And B2.Finished = True And B3.Now_Runing = True And B2.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
+                                'If B2.Now_Runing = False And B2.Finished = True And B2.ProductIn = True And B3.ProductIn = True And B3.Now_Runing = True And B2.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
+                                If B2.Now_Runing = False And B2.Finished = True And B3.ProductIn = True And B3.Now_Runing = True And B2.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
+                                    B11.NeedHelp = False
+                                    B12.NeedHelp = True
+                                    HelpB11 = True
+                                    HelpB12 = False
+                                    A1.Run_Step = 45
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
+                                'If B3.Now_Runing = False And B3.Finished = True And B2.Now_Runing = False And B2.Finished = True And B3.Run_Step = 0 And B2.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
+                                If B3.Now_Runing = False And B3.Finished = True And B2.Now_Runing = False And B2.Finished = True And B3.Run_Step = 0 And B2.Run_Step = 0 And DMCard(NodeType.IOIdx).D_IN.Status_B(14) = True Then
+                                    B11.NeedHelp = True
+                                    B12.NeedHelp = False
+                                    HelpB11 = False
+                                    HelpB12 = True
+                                    A1.Run_Step = 40
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
+                                If B3.Finished = False And B3.ProductIn = False And B3.Run_Step = 0 And B11.Now_Picking = False And B11.Now_Runing = False Then
+                                    A1.Run_Step = 40
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
+                                If B2.Finished = False And B2.ProductIn = False And B2.Run_Step = 0 And B12.Now_Picking = False And B12.Now_Runing = False Then
+                                    A1.Run_Step = 45
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
 
-                        Case Flag.RunType.LeftLine
+                            Else
+                                If B3.Finished = True And B3.Run_Step = 0 And HelpB11 = True Then
+                                    B11.NeedHelp = True
+                                    B12.NeedHelp = False
+                                    HelpB11 = False
+                                    HelpB12 = True
+                                    A1.Run_Step = 40
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
+                                If B2.Finished = True And B2.Run_Step = 0 And HelpB12 = True Then
+                                    B11.NeedHelp = False
+                                    B12.NeedHelp = True
+                                    HelpB11 = True
+                                    HelpB12 = False
+                                    A1.Run_Step = 45
+                                    T(10).Count = 0
+                                    Exit Select
+                                End If
+                            End If
+                            'End If
+
+                        End If
+
+                    Case Flag.RunType.LeftLine
                             If B3.Now_Runing = False And B11.Now_Picking = False Then
                                 'B11.Can_Work = True
                                 A1.Run_Step = 40
                                 T(10).Count = 0
                                 Exit Select
                             End If
-                        Case Flag.RunType.RightLine
+                    Case Flag.RunType.RightLine
                             If B2.Now_Runing = False And B12.Now_Picking = False Then
                                 'B12.Can_Work = True
                                 A1.Run_Step = 45
                                 T(10).Count = 0
                                 Exit Select
                             End If
-                    End Select
+                End Select
 
             Case 40 '[動作]執行B11
-                    B11.Can_Work = True
-                    A1.Run_Step = 0
-                    T(10).Count = 0
+                B11.Can_Work = True
+                A1.Run_Step = 0
+                T(10).Count = 0
 
             Case 45 '[動作]執行B12
-                    B12.Can_Work = True
-                    A1.Run_Step = 0
-                    T(10).Count = 0
+                B12.Can_Work = True
+                A1.Run_Step = 0
+                T(10).Count = 0
 
             Case 200 '[動作]A1入料區料匣上升 DO_08 ON、DO_09 ON
-                    'If A1_Up = True Then
-                    '    DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = True 'A1右導板料匣馬達正轉 DO_08 ON
-                    '    DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = True 'A1右導板料匣馬達反轉 DO_09 ON
-                    '    A1.Run_Step = 205
-                    '    T(10).Count = 0
-                    'Else
-                    A1.Run_Step = 205
-                    T(10).Count = 0
-                    'End If
+                'If A1_Up = True Then
+                '    DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = True 'A1右導板料匣馬達正轉 DO_08 ON
+                '    DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = True 'A1右導板料匣馬達反轉 DO_09 ON
+                '    A1.Run_Step = 205
+                '    T(10).Count = 0
+                'Else
+                A1.Run_Step = 205
+                T(10).Count = 0
+                'End If
 
             Case 205 '[動作]A1入料區料匣下降、A1入料區料匣吹氣 DO_07、DO_08、DO_09 ON
-                    If T(10).Count > A1UpTime Then
-                        DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = True 'A1右導板料匣馬達正轉 DO_08 ON
-                        DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = False 'A1右導板料匣馬達反轉 DO_09 OFF
-                        If FuncFlag.A1ClapBoardMode = 0 Then
-                            'DMCard(NodeType.IOIdx).D_OUT.Status_B(7) = True 'A1入料區料匣吹氣 DO_07 ON
-                        End If
-                        A1.Run_Step = 206
-                        T(10).Count = 0
+                If T(10).Count > A1UpTime Then
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = True 'A1右導板料匣馬達正轉 DO_08 ON
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = False 'A1右導板料匣馬達反轉 DO_09 OFF
+                    If FuncFlag.A1ClapBoardMode = 0 Then
+                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(7) = True 'A1入料區料匣吹氣 DO_07 ON
                     End If
+                    A1.Run_Step = 206
+                    T(10).Count = 0
+                End If
 
             Case 206 '[判斷]2秒後開始抖料
-                    If T(10).Count > 2 Then
-                        ShakeProduct = True
-                        A1.Run_Step = 210
-                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(7) = False 'A1入料區料匣吹氣 DO_07 OFF
-                    End If
+                If T(10).Count > 2 Then
+                    ShakeProduct = True
+                    A1.Run_Step = 210
+                    'DMCard(NodeType.IOIdx).D_OUT.Status_B(7) = False 'A1入料區料匣吹氣 DO_07 OFF
+                End If
 
             Case 210 '[動作]A1入料區料匣停止下降、A1入料區料匣停止吹氣 DO_08、DO_07 OFF
-                    If FuncFlag.A1ClapBoardMode = 1 Then
-                        If T(10).Count > A1UpTime + 3 Then
-                            DMCard(NodeType.IOIdx).D_OUT.Status_B(7) = False 'A1入料區料匣吹氣 DO_07 OFF
-                            DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = False 'A1入料區料匣馬達正轉 DO_08 OFF
-                            DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = False 'A1右導板料匣馬達反轉 DO_09 OFF
-                            'ShakeProduct = True
-                            If A1.Prepare = True Then
-                                A1.Prepare = False
-                                A1.Run_Step = 7
-                            Else
-                                A1.Run_Step = 0
-                            End If
-
-                            T(10).Count = 0
-                        End If
-                    Else
-                        If T(10).Count > A1UpTime + 3 Then
-                            DMCard(NodeType.IOIdx).D_OUT.Status_B(7) = False 'A1入料區料匣吹氣 DO_07 OFF
-                            DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = False 'A1入料區料匣馬達正轉 DO_08 OFF
-                            DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = False 'A1右導板料匣馬達反轉 DO_09 OFF
-                            A1.Ready = True
-                            'ShakeProduct = True
-                            If A1.Prepare = True Then
-                                A1.Prepare = False
-                                A1.Run_Step = 7
-                            Else
-                                A1.Run_Step = 0
-                            End If
-                            T(10).Count = 0
-                        End If
-                    End If
-
-            Case 300 '[動作]A1入料區料匣上升 DO_08 ON、DO_09 ON
-                    DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = True 'A1右導板料匣馬達正轉 DO_08 ON
-                    DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = True 'A1右導板料匣馬達反轉 DO_09 ON
-                    A1.Run_Step = 305
-                    T(10).Count = 0
-
-            Case 305 '[判斷]A1入料區料匣到位檢知 DI_10 ON
-                    If DMCard(NodeType.IOIdx).D_IN.Status_B(10) = True Then
-                        DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = False 'A1右導板料匣馬達正轉 DO_08 OFF
+                If FuncFlag.A1ClapBoardMode = 1 Then
+                    If T(10).Count > A1UpTime + 3 Then
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(7) = False 'A1入料區料匣吹氣 DO_07 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = False 'A1入料區料匣馬達正轉 DO_08 OFF
                         DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = False 'A1右導板料匣馬達反轉 DO_09 OFF
-                        A1.Run_Step = 0
+                        'ShakeProduct = True
+                        If A1.Prepare = True Then
+                            A1.Prepare = False
+                            A1.Run_Step = 7
+                        Else
+                            A1.Run_Step = 0
+                        End If
+
                         T(10).Count = 0
                     End If
+                Else
+                    If T(10).Count > A1UpTime + 3 Then
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(7) = False 'A1入料區料匣吹氣 DO_07 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = False 'A1入料區料匣馬達正轉 DO_08 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = False 'A1右導板料匣馬達反轉 DO_09 OFF
+                        A1.Ready = True
+                        'ShakeProduct = True
+                        If A1.Prepare = True Then
+                            A1.Prepare = False
+                            A1.Run_Step = 7
+                        Else
+                            A1.Run_Step = 0
+                        End If
+                        T(10).Count = 0
+                    End If
+                End If
+
+            Case 300 '[動作]A1入料區料匣上升 DO_08 ON、DO_09 ON
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = True 'A1右導板料匣馬達正轉 DO_08 ON
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = True 'A1右導板料匣馬達反轉 DO_09 ON
+                A1.Run_Step = 305
+                T(10).Count = 0
+
+            Case 305 '[判斷]A1入料區料匣到位檢知 DI_10 ON
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(10) = True Then
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(8) = False 'A1右導板料匣馬達正轉 DO_08 OFF
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(9) = False 'A1右導板料匣馬達反轉 DO_09 OFF
+                    A1.Run_Step = 0
+                    T(10).Count = 0
+                End If
 
 
 
 
             Case 999 '[異常]等待排除後，按復歸鍵重新執行
-                    Run_State = 2
-                    If AlarmPC_Watch.IsRunning = False Then AlarmPC_Watch.Start()
-                    If Idle_Watch.IsRunning = True Then
-                        Idle_Watch.Stop()
-                    End If
-                    If DMCard(NodeType.IOIdx).D_IN.Status_B(1) = True Or FuncFlag.ResetClick = True Then
-                        DMCard(NodeType.IOIdx).D_OUT.Status_B(6) = False
-                        FuncFlag.ResetClick = False
-                        T(10).Count = 0
-                        A1_Run_AL()
-                        AlarmPC_Watch.Stop()
-                        Run_State = 1
-                    End If
+                Run_State = 2
+                If AlarmPC_Watch.IsRunning = False Then AlarmPC_Watch.Start()
+                If Idle_Watch.IsRunning = True Then
+                    Idle_Watch.Stop()
+                End If
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(1) = True Or FuncFlag.ResetClick = True Then
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(6) = False
+                    FuncFlag.ResetClick = False
+                    T(10).Count = 0
+                    A1_Run_AL()
+                    AlarmPC_Watch.Stop()
+                    Run_State = 1
+                End If
 
         End Select
         A1_Watch.Stop()
@@ -4617,21 +4669,30 @@ Public ModClient2 As New ModbusClient '2022/08/29
                             End If
                         End If
                     Else
-                        If EndBatch = True Then
-                            'If B3.Finished = True And B11.Now_Helping = False And B11.NeedHelp = False Then
-                            If B3.Finished = True Then
-                                G1.Finished = False
-                                B11.Run_Step = 106
+                        If EndBatch = True Then        '2025/12/08 Elliott
+                            If B3.ProductIn = True Then
+                                'If B3.Finished = True And B11.Now_Helping = False And B11.NeedHelp = False Then
+                                If B3.Finished = True Then
+                                    G1.Finished = False
+                                    B11.Run_Step = 106
+                                    T(111).Count = 0
+                                End If
+                            Else
+                                '2025/12/08 Elliott
+                                B5.safe = True
+                                B11.Finished = True
+                                B11.Now_Runing = False
                                 T(111).Count = 0
+                                B11.Now_Picking = False '2025/03/13 Elliott
                             End If
                         End If
-                    End If
+                        End If
                 Else
 
-                    If B11.Can_Work = True Then
-                        B11.Run_Step = 10
-                        B11.Can_Work = False
-                    End If
+                        If B11.Can_Work = True Then
+                            B11.Run_Step = 10
+                            B11.Can_Work = False
+                        End If
                 End If
 
             Case 10 '[判斷]B3是否執行中，A1料匣是否安全
@@ -4721,7 +4782,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 511 '[判斷]B11左產品吸取真空檢知 DI_20 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(20) = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(20) = True Or Check.VC_CheckByPass = 1 Then
                     If FuncFlag.A1_Blow = True Then DMCard(NodeType.IOIdx).D_OUT.Status_B(7) = True 'A1入料區料匣吹氣 DO_07 ON
                     If A1_PreShake = True Then DMCard(NodeType.IOIdx).D_OUT.Status_B(19) = True 'B11左產品抖料汽缸 DO_19 ON       '2024/03/26 Elliott
                     'A1.Go_Down = True
@@ -4783,26 +4844,33 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 55 '[判斷]線馬取的片數為1片或兩片
-                If T(111).Count > A1_WaitTime Then
-                    If FuncFlag.LoadCell = True Then
-                        If FuncFlag.A1ClapBoardMode = 0 Then
-                            If T(111).Count > LoadCellTime + A1_WaitTime Then
-                                'If A1.Ready = True Then
-                                If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
-                                LoadCellAftData = LoadCellData
-                                LoadCellsubtract = LoadCellPreData - LoadCellAftData
-                                If LoadCellsubtract > PDData.RecipeWeight * LoadCellMaximum Or LoadCellsubtract < PDData.RecipeWeight * LoadCellMinimum Then '相減大於一片重量
-                                    B11.Run_Step = 56
-                                    T(111).Count = 0
-                                    A1.Ready = False
-                                Else
-                                    A1.Prepare = True
-                                    PD_Count = PD_Count + 1
-                                    B11.Run_Step = 70
-                                    T(111).Count = 0
-                                    A1.Ready = False
+                If PD_Count = 1 Then
+                    If T(111).Count > A1_WaitTime * 2 Then
+                        If FuncFlag.LoadCell = True Then
+                            If FuncFlag.A1ClapBoardMode = 0 Then
+                                If T(111).Count > LoadCellTime + A1_WaitTime Then
+                                    'If A1.Ready = True Then
+                                    If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
+                                    LoadCellAftData = LoadCellData
+                                    LoadCellsubtract = LoadCellPreData - LoadCellAftData
+                                    If LoadCellsubtract > PDData.RecipeWeight * 1.5 Or LoadCellsubtract < PDData.RecipeWeight * 0.7 Then '相減大於一片重量
+                                        B11.Run_Step = 56
+                                        T(111).Count = 0
+                                        A1.Ready = False
+                                    Else
+                                        A1.Prepare = True
+                                        PD_Count = PD_Count + 1
+                                        B11.Run_Step = 70
+                                        T(111).Count = 0
+                                        A1.Ready = False
+                                    End If
+                                    'End If
                                 End If
-                                'End If
+                            Else
+                                A1.Prepare = True
+                                PD_Count = PD_Count + 1
+                                B11.Run_Step = 70
+                                T(111).Count = 0
                             End If
                         Else
                             A1.Prepare = True
@@ -4810,11 +4878,41 @@ Public ModClient2 As New ModbusClient '2022/08/29
                             B11.Run_Step = 70
                             T(111).Count = 0
                         End If
-                    Else
-                        A1.Prepare = True
-                        PD_Count = PD_Count + 1
-                        B11.Run_Step = 70
-                        T(111).Count = 0
+                    End If
+                Else
+                    If T(111).Count > A1_WaitTime Then
+                        If FuncFlag.LoadCell = True Then
+                            If FuncFlag.A1ClapBoardMode = 0 Then
+                                If T(111).Count > LoadCellTime + A1_WaitTime Then
+                                    'If A1.Ready = True Then
+                                    If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
+                                    LoadCellAftData = LoadCellData
+                                    LoadCellsubtract = LoadCellPreData - LoadCellAftData
+                                    If LoadCellsubtract > PDData.RecipeWeight * 1.5 Or LoadCellsubtract < PDData.RecipeWeight * 0.7 Then '相減大於一片重量
+                                        B11.Run_Step = 56
+                                        T(111).Count = 0
+                                        A1.Ready = False
+                                    Else
+                                        A1.Prepare = True
+                                        PD_Count = PD_Count + 1
+                                        B11.Run_Step = 70
+                                        T(111).Count = 0
+                                        A1.Ready = False
+                                    End If
+                                    'End If
+                                End If
+                            Else
+                                A1.Prepare = True
+                                PD_Count = PD_Count + 1
+                                B11.Run_Step = 70
+                                T(111).Count = 0
+                            End If
+                        Else
+                            A1.Prepare = True
+                            PD_Count = PD_Count + 1
+                            B11.Run_Step = 70
+                            T(111).Count = 0
+                        End If
                     End If
                 End If
 
@@ -4895,13 +4993,13 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 T(111).Count = 0
 
             Case 66 '[判斷]線馬取的片數為1片或兩片
-                If T(111).Count > A1_WaitTime Then
+                If T(111).Count > A1_WaitTime * 2 Then
                     If FuncFlag.A1ClapBoardMode = 0 Then
                         If A1.Ready = True Then
                             If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
                             LoadCellAftData = LoadCellData
                             LoadCellsubtract = LoadCellPreData - LoadCellAftData
-                            If LoadCellsubtract >= PDData.RecipeWeight * LoadCellMinimum And LoadCellsubtract <= PDData.RecipeWeight * LoadCellMaximum Then
+                            If LoadCellsubtract >= PDData.RecipeWeight * 0.7 And LoadCellsubtract <= PDData.RecipeWeight * 1.5 Then
                                 PD_Count = PD_Count + 1
                                 A1.Prepare = True
                                 B11.Run_Step = 70
@@ -5457,7 +5555,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
 
 
             Case 210 '[動作]B11 Axis 移動至 P(2) B3預備位置
-                If B12.Now_Helping = False And B12.Now_Site = 2 Then
+                If B12.Now_Helping = False And (B12.Now_Site = 2 Or B12.Now_Site = 3) Then
                     'If A1.safe = True Then
                     'B11
                     DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B11).SA_1.Drst = DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B11).POS_Param(2).Drst
@@ -5606,9 +5704,15 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 T(111).Count = 0
 
             Case 522 '[動作]B11左產品吸取真空1、B11左導板吸取真空、B12右產品吸取真空1 DO_13、DO_18、DO_61 ON
-                DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = True 'B11左產品吸取真空1 DO_13 ON
-                DMCard(NodeType.IOIdx).D_OUT.Status_B(18) = True 'B11左導板吸取真空 DO_18 ON
-                DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = True 'B12右產品吸取真空1 DO_61 ON
+                '2025/12/08 Elliott
+                If B3.ProductIn = False Then
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = True 'B12右產品吸取真空1 DO_61 ON
+                Else
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = True 'B11左產品吸取真空1 DO_13 ON
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(18) = True 'B11左導板吸取真空 DO_18 ON
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = True 'B12右產品吸取真空1 DO_61 ON
+                End If
+                
                 B11.Run_Step = 530
                 T(111).Count = 0
 
@@ -5667,7 +5771,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 534 '[判斷]B11左導板吸取真空檢知 DI_19 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(19) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(19) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Or B3.ProductIn = False Then
                     B11.Run_Step = 705
                     T(111).Count = 0
                 Else
@@ -5688,7 +5792,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 705 '[判斷]B11左產品吸取真空檢知 DI_20 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(20) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(20) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Or B3.ProductIn = False Then
                     B11.Run_Step = 710
                     T(111).Count = 0
                 Else
@@ -5708,7 +5812,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     End If
                 End If
 
-            Case 710 '[判斷]B12左產品吸取真空檢知 DI_87 ON
+            Case 710 '[判斷]B12右產品吸取真空檢知 DI_87 ON
                 If DMCard(NodeType.IOIdx).D_IN.Status_B(87) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Then
                     If FuncFlag.A1_Blow = True Then DMCard(NodeType.IOIdx).D_OUT.Status_B(7) = True 'A1入料區料匣吹氣 DO_07 ON
                     If A1_PreShake = True Then DMCard(NodeType.IOIdx).D_OUT.Status_B(67) = True 'B12左產品抖料汽缸 DO_67 ON       '2024/03/26 Elliott
@@ -5725,11 +5829,11 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 Else
                     If T(111).Count > IODelay20 Then        '異常偵測時間須能設定
                         'B12
-                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = False 'B12右產品吸取真空1 DO_61 OFF
-                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(60) = False 'B12右產品吸取升降汽缸 DO_60 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = False 'B12右產品吸取真空1 DO_61 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(60) = False 'B12右產品吸取升降汽缸 DO_60 OFF
                         'B11
-                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = False 'B11左產品吸取升降汽缸 DO_12 OFF
-                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(17) = False 'B11左導板吸取升降汽缸 DO_17 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = False 'B11左產品吸取升降汽缸 DO_12 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(17) = False 'B11左導板吸取升降汽缸 DO_17 OFF
                         A1.Prepare = True
                         B11.Error_Step = B11.Run_Step
                         B11.Run_Step = 999
@@ -5789,7 +5893,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 539 '[判斷]線馬取的片數為1片或兩片
-                If T(111).Count > A1_WaitTime Then
+                If T(111).Count > A1_WaitTime * 2 Then
                     If DMCard(NodeType.IOIdx).D_IN.Status_B(87) = True Then
                         If FuncFlag.LoadCell = True Then
                             If FuncFlag.A1ClapBoardMode = 0 Then
@@ -5798,7 +5902,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                                     If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
                                     LoadCellAftData = LoadCellData
                                     LoadCellsubtract = LoadCellPreData - LoadCellAftData
-                                    If LoadCellsubtract > PDData.RecipeWeight * LoadCellMaximum Or LoadCellsubtract <= PDData.RecipeWeight * LoadCellMinimum Then
+                                    If LoadCellsubtract > PDData.RecipeWeight * 1.5 Or LoadCellsubtract <= PDData.RecipeWeight * 0.7 Then
                                         '相減大於一片重量or小於半片重量
                                         B11.Run_Step = 540
                                         T(111).Count = 0
@@ -5829,8 +5933,8 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     Else
                         If T(111).Count > 10 Then
                             'B12
-                            DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = False 'B12右產品吸取真空1 DO_61 OFF
-                            DMCard(NodeType.IOIdx).D_OUT.Status_B(60) = False 'B12右產品吸取升降汽缸 DO_60 OFF
+                            'DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = False 'B12右產品吸取真空1 DO_61 OFF
+                            'DMCard(NodeType.IOIdx).D_OUT.Status_B(60) = False 'B12右產品吸取升降汽缸 DO_60 OFF
                             A1.Prepare = True
                             B11.Error_Step = B11.Run_Step
                             B11.Run_Step = 999
@@ -5932,7 +6036,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 T(111).Count = 0
 
             Case 570 '[判斷]B11左導板吸取真空檢知 DI_19 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(19) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(19) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Or B3.ProductIn = False Then
                     PD_Count = PD_Count + 1
                     B11.Run_Step = 571
                     T(111).Count = 0
@@ -5948,7 +6052,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 571 '[判斷]B11左產品吸取真空檢知 DI_20 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(20) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(20) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Or B3.ProductIn = False Then
                     B3.ProductIn = False '2025/03/18 Elliott
                     B11.Run_Step = 572
                     T(111).Count = 0
@@ -6002,7 +6106,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 573 '[判斷]線馬取的片數為1片或兩片
-                If T(111).Count > A1_WaitTime Then
+                If T(111).Count > A1_WaitTime * 2 Then
                     If FuncFlag.A1ClapBoardMode = 0 Then
                         If B11LoadCellOK = True Then
                             B11LoadCellOK = False
@@ -6011,43 +6115,45 @@ Public ModClient2 As New ModbusClient '2022/08/29
                             LoadCellRpt = 0 '歸零計數次數
                         Else
                             If A1.Ready = True Then
-                                If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
-                                LoadCellAftData = LoadCellData
-                                LoadCellsubtract = LoadCellPreData - LoadCellAftData
-                                If LoadCellsubtract >= PDData.RecipeWeight * LoadCellMinimum And LoadCellsubtract < PDData.RecipeWeight * LoadCellMaximum Then
-                                    B11.Run_Step = 574
-                                    A1.Prepare = True
-                                    PD_Count = PD_Count + 1
-                                    T(111).Count = 0
-                                    LoadCellRpt = 0 '歸零計數次數
-                                    A1.Ready = False
-                                Else
-                                    If LoadCellRpt >= LoadCellRptCount Then
-                                        'If T(111).Count > IODelay20 Then
-                                        LoadCellRpt = 0 '歸零計數次數
-                                        'B12
-                                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = False 'B12右產品吸取真空1 DO_61 OFF
+                                If T(111).Count > LoadCellTime + A1_WaitTime Then
+                                    If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
+                                    LoadCellAftData = LoadCellData
+                                    LoadCellsubtract = LoadCellPreData - LoadCellAftData
+                                    If LoadCellsubtract >= PDData.RecipeWeight * 0.7 And LoadCellsubtract < PDData.RecipeWeight * 1.5 Then
+                                        B11.Run_Step = 574
                                         A1.Prepare = True
-                                        '2023/12/28 Elliott
-                                        If B11.Retry_Count < 1 Then
-                                            B11.Error_Step = B11.Run_Step
-                                            B11.Run_Step = 888
-                                            B11.Retry_Count += 1
-                                        Else
-                                            DMCard(NodeType.IOIdx).D_OUT.Status_B(60) = True 'B12右產品吸取升降汽缸 DO_60 ON '2025/06/10 Elliott
-                                            B11.Error_Step = B11.Run_Step
-                                            'B11.Run_Step = 999
-                                            'Record.AlarmCount = Record.AlarmCount + 1
-                                            B11.Run_Step = 1573
-                                            B11.Retry_Count = 0
-                                        End If
-                                        '******************
-                                        'End If
-                                    Else
-                                        LoadCellRpt = LoadCellRpt + 1
-                                        B11.Run_Step = 540
+                                        PD_Count = PD_Count + 1
                                         T(111).Count = 0
+                                        LoadCellRpt = 0 '歸零計數次數
                                         A1.Ready = False
+                                    Else
+                                        If LoadCellRpt >= LoadCellRptCount Then
+                                            'If T(111).Count > IODelay20 Then
+                                            LoadCellRpt = 0 '歸零計數次數
+                                            'B12
+                                            'DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = False 'B12右產品吸取真空1 DO_61 OFF
+                                            A1.Prepare = True
+                                            '2023/12/28 Elliott
+                                            If B11.Retry_Count < 1 Then
+                                                B11.Error_Step = B11.Run_Step
+                                                B11.Run_Step = 888
+                                                B11.Retry_Count += 1
+                                            Else
+                                                DMCard(NodeType.IOIdx).D_OUT.Status_B(60) = True 'B12右產品吸取升降汽缸 DO_60 ON '2025/06/10 Elliott
+                                                B11.Error_Step = B11.Run_Step
+                                                'B11.Run_Step = 999
+                                                'Record.AlarmCount = Record.AlarmCount + 1
+                                                B11.Run_Step = 1573
+                                                B11.Retry_Count = 0
+                                            End If
+                                            '******************
+                                            'End If
+                                        Else
+                                            LoadCellRpt = LoadCellRpt + 1
+                                            B11.Run_Step = 540
+                                            T(111).Count = 0
+                                            A1.Ready = False
+                                        End If
                                     End If
                                 End If
                             End If
@@ -6155,7 +6261,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 584 '[判斷]B11左導板吸取真空檢知 DI_19 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(19) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(19) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Or B3.ProductIn = False Then
                     B11.Run_Step = 585
                     T(111).Count = 0
                 Else
@@ -6167,7 +6273,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 585 '[判斷]B11左產品吸取真空檢知 DI_20 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(20) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(20) = True Or Check.VC_CheckByPass = 1 Or B3SkipStep = True Or B3.ProductIn = False Then
                     B11.Run_Step = 586
                     T(111).Count = 0
                 Else
@@ -6463,6 +6569,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         B11.Error_Step = 0
                         Exit Select
                     End If
+                    B11.Retry_Count = 0
                 End If
 
             Case 999 '[異常]等待排除後，按復歸鍵重新執行
@@ -6574,11 +6681,14 @@ Public ModClient2 As New ModbusClient '2022/08/29
             Case 533
                 B11.Run_Step = 530
             Case 534
+                B3.ProductIn = False    '2025/12/08 Elliott
                 LoadCellPreData = LoadCellData
                 B11.Run_Step = 520
             Case 705
+                LoadCellPreData = LoadCellData
                 B11.Run_Step = 520
             Case 710
+                LoadCellPreData = LoadCellData
                 B11.Run_Step = 520
             Case 536
                 B11.Run_Step = 535
@@ -8301,7 +8411,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     B3.Run_Step = 295
                     T(130).Count = 0
                 Else
-                    If (DMCard(NodeType.IOIdx).D_IN.Status_B(31) = False Or DMCard(NodeType.IOIdx).D_IN.Status_B(54) = False) Then
+                    If (DMCard(NodeType.IOIdx).D_IN.Status_B(31) = False Or DMCard(NodeType.IOIdx).D_IN.Status_B(54) = False) And Check.Raw_CheckByPass = 0 Then
                         DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3).SV_JOG_Stop()
                         'DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3).SA_1.Drst = DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3).POS_Param(3).Drst
                         'DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3).SA_1.StrVel = DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3).POS_Param(3).StrVel
@@ -8560,7 +8670,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                             DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3).PosRange Then
                             'DMCard(NodeType.IOIdx).D_OUT.Status_B(24) = False 'B3左產品載台吸取後真空 DO_24 OFF
                             'DMCard(NodeType.IOIdx).D_OUT.Status_B(105) = False 'B3左產品載台吸取前真空 DO_105 OFF
-                            B3.Run_Step = 340 '335      2023/09/21 Elliott
+                        B3.Run_Step = 337   '340 '335      2023/09/21 Elliott
                             T(130).Count = 0
                         Else
                             If T(130).Count > 100 Then
@@ -8572,7 +8682,19 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         B3.Error_Step = B3.Run_Step
                         B3.Run_Step = 999
                         Record.AlarmCount = Record.AlarmCount + 1
+                End If
+
+            Case 337 '[判斷] B3右產品載台吸取真空後檢知(DI28_ON) and B3右產品載台吸取真空前檢知(DI31_ON)
+                '2025/12/08　Elliott
+                If (DMCard(NodeType.IOIdx).D_IN.Status_B(28) = True And DMCard(NodeType.IOIdx).D_IN.Status_B(31) = True) Or Check.VC_CheckByPass = 1 Or B3.ProductIn = False Then
+                    B3.Run_Step = 340
+                    T(130).Count = 0
+                Else
+                    If T(130).Count > IODelay20 Then
+                        B3.Error_Step = B3.Run_Step
+                        B3.Run_Step = 999
                     End If
+                End If
 
             Case 335 '[判斷]F1清潔次數是否超過設定值
                     If F1_Total_Roll_Count >= F1_Total_Roll_Count_Compare Then
@@ -8977,6 +9099,11 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 B3.Run_Step = 325
             Case 335
                 B3.Run_Step = 335
+
+            Case 337
+                B3.ProductIn = False
+                B3.Run_Step = 337       '2025/12/08 Elliott
+
             Case 340
                 F1TapeError = False
                 B3.Run_Step = 340
@@ -9148,10 +9275,84 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     T(210).Count = 0
                 Else
                     If T(210).Count > IODelay20 Then
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(37) = False 'C1左導板Y軸向汽缸 DO_37 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(36) = False 'C1左導板X軸向汽缸 DO_36 OFF
+                        C1.Error_Step = C1.Run_Step
+                        C1.Run_Step = 300
+                        'C1.Error_Step = C1.Run_Step
+                        'C1.Run_Step = 999
+                        'Record.AlarmCount = Record.AlarmCount + 1
+                    End If
+                End If
+
+            Case 300 '[動作]C1左導板X軸向汽缸 DO_36 OFF
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(36) = False 'C1左導板X軸向汽缸 DO_36 OFF 
+                C1.Run_Step = 305
+                T(210).Count = 0
+                C1.Ready = False
+
+            Case 305 '[判斷]C1左導板X軸向汽缸原點 DI_43 ON
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(43) = True Then
+                    C1.Run_Step = 310
+                    T(210).Count = 0
+                Else
+                    If T(210).Count > IODelay20 Then
                         C1.Error_Step = C1.Run_Step
                         C1.Run_Step = 999
                         Record.AlarmCount = Record.AlarmCount + 1
                     End If
+                End If
+
+            Case 310 '[動作]C1左導板Y軸向汽缸 DO_37 OFF
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(37) = False 'C1左導板Y軸向汽缸 DO_37 OFF 
+                C1.Run_Step = 315
+                T(210).Count = 0
+
+            Case 315 '[判斷]C1左導板Y軸向汽缸原點 DI_45 ON
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(45) = True Then
+                    C1.Run_Step = 320
+                    T(210).Count = 0
+                Else
+                    If T(210).Count > IODelay20 Then
+                        C1.Error_Step = C1.Run_Step
+                        C1.Run_Step = 999
+                        Record.AlarmCount = Record.AlarmCount + 1
+                    End If
+                End If
+
+            Case 320 '[動作]C1料匣回下極限 DO_33 ON
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(33) = True 'C1左導板料匣馬達正轉 DO_33 ON
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(34) = False 'C1左導板料匣馬達反轉 DO_34 OFF
+                C1.Run_Step = 325
+                T(210).Count = 0
+
+            Case 325 '[判斷]C1料匣下極限 DI_41 ON
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(41) = False Then
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(33) = False 'C1左導板料匣馬達正轉 DO_33 OFF
+                    C1.Run_Step = 330
+                    T(210).Count = 0
+                Else
+                    If T(210).Count > IODelay100 Then
+                        C1.Error_Step = C1.Run_Step
+                        C1.Run_Step = 999
+                        Record.AlarmCount = Record.AlarmCount + 1
+                    End If
+                End If
+
+            Case 330 '[動作]C1左導板料匣上升
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(33) = True 'C1左導板料匣馬達正轉 DO_33 ON
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(34) = True 'C1左導板料匣馬達反轉 DO_34 ON
+                C1.Run_Step = 335
+                T(210).Count = 0
+
+            Case 335 '[動作]5秒後，C1左導板料匣停止上升
+                If T(210).Count > 10 Then
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(33) = False 'C1左導板料匣馬達正轉 DO_33 OFF
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(34) = False 'C1左導板料匣馬達反轉 DO_34 OFF
+                    C1.Error_Step = 5
+                    C1.Run_Step = 999
+                    C1.Ready = False
+                    T(210).Count = 0
                 End If
 
             Case 10 '[判斷]C1左導板料匣到位檢知 DI_38 ON
@@ -9342,7 +9543,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 200 '[動作]C1左導板料匣馬達正轉 DO_33 ON
-                DMCard(NodeType.IOIdx).D_OUT.Status_B(37) = True 'C1左導板Y軸向汽缸 DO_37 ON
+                'DMCard(NodeType.IOIdx).D_OUT.Status_B(37) = True 'C1左導板Y軸向汽缸 DO_37 ON
                 DMCard(NodeType.IOIdx).D_OUT.Status_B(33) = True 'C1左導板料匣馬達正轉 DO_33 ON
                 DMCard(NodeType.IOIdx).D_OUT.Status_B(34) = False 'C1左導板料匣馬達反轉 DO_34 OFF
                 C1.Run_Step = 210
@@ -9434,6 +9635,14 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 C1.Run_Step = 40
             Case 120
                 C1.Run_Step = 40
+
+            Case 305
+                C1.Run_Step = 300
+            Case 315
+                C1.Run_Step = 310
+            Case 325
+                C1.Run_Step = 320
+
 
             Case -999 '[判斷]B區刮膜升降汽缸原點 (DI_17 On) 
         End Select
@@ -9713,6 +9922,9 @@ Public ModClient2 As New ModbusClient '2022/08/29
 
             Case 70 '[判斷]D1左導板吸取真空檢知 DI_36 ON
                 If DMCard(NodeType.IOIdx).D_IN.Status_B(36) = True Or Check.VC_CheckByPass = 1 Then 'D1左導板吸取汽缸 DO_30 ON
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(36) = False 'C1左導板X軸向汽缸 DO_36 OFF
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(37) = False 'C1左導板Y軸向汽缸 DO_37 OFF
+                    'DMCard(NodeType.IOIdx).D_OUT.Status_B(32) = True 'D1左導板吹氣 DO_32 ON
                     D1.Run_Step = 80
                     C1.Go_Down = True
                     T(310).Count = 0
@@ -9822,8 +10034,9 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     D1.Run_Step = 115
                     T(310).Count = 0
                 Else
-                    DMCard(NodeType.IOIdx).D_OUT.Status_B(36) = False
-                    DMCard(NodeType.IOIdx).D_OUT.Status_B(37) = False
+                    'DMCard(NodeType.IOIdx).D_OUT.Status_B(36) = False
+                    'DMCard(NodeType.IOIdx).D_OUT.Status_B(37) = False
+                    C1.Run_Step = -100
                     D1.Error_Step = D1.Run_Step
                     D1.Run_Step = 999
                 End If
@@ -10160,7 +10373,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
             Case 65 '[判斷]E1左導板放置區有無料檢知 DI_50 OFF
                 'If T(410).Count > 5 Then
                 If DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3).Now_POS < DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B3).POS_Param(8).Drst Then
-                    If DMCard(NodeType.IOIdx).D_IN.Status_B(50) = False Then
+                    If DMCard(NodeType.IOIdx).D_IN.Status_B(50) = False Or Check.Raw_CheckByPass = 1 Then
                         E1.Run_Step = 70
                         T(410).Count = 0
                     Else
@@ -13109,12 +13322,20 @@ Public ModClient2 As New ModbusClient '2022/08/29
                             End If
                         End If
                     Else
-                        If EndBatch = True Then
-                            'If B2.Finished = True And B12.Now_Helping = False And B12.NeedHelp = False Then
-                            If B2.Finished = True Then
-                                G2.Finished = False
-                                B12.Run_Step = 106
+                        If EndBatch = True Then    '2025/12/08 Elliott
+                            If B2.ProductIn = True Then
+                                'If B2.Finished = True And B12.Now_Helping = False And B12.NeedHelp = False Then
+                                If B2.Finished = True Then
+                                    G2.Finished = False
+                                    B12.Run_Step = 106
+                                    T(112).Count = 0
+                                End If
+                            Else
+                                B4.safe = True
+                                B12.Finished = True
+                                B12.Now_Runing = False
                                 T(112).Count = 0
+                                B12.Now_Picking = False '2025/03/13 Elliott
                             End If
                         End If
                     End If
@@ -13268,26 +13489,33 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 55 '[判斷]線馬取的片數為1片或兩片
-                If T(112).Count > A1_WaitTime Then
-                    If FuncFlag.LoadCell = True Then
-                        If FuncFlag.A1ClapBoardMode = 0 Then
-                            If T(112).Count > LoadCellTime + A1_WaitTime Then
-                                'If A1.Ready = True Then
-                                If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
-                                LoadCellAftData = LoadCellData
-                                LoadCellsubtract = LoadCellPreData - LoadCellAftData
-                                If LoadCellsubtract > PDData.RecipeWeight * LoadCellMaximum Or LoadCellsubtract < PDData.RecipeWeight * LoadCellMinimum Then '相減大於一片重量
-                                    B12.Run_Step = 56
-                                    T(112).Count = 0
-                                    A1.Ready = False
-                                Else
-                                    A1.Prepare = True
-                                    PD_Count = PD_Count + 1
-                                    B12.Run_Step = 70
-                                    T(112).Count = 0
-                                    A1.Ready = False
+                If PD_Count = 1 Then
+                    If T(112).Count > A1_WaitTime * 2 Then
+                        If FuncFlag.LoadCell = True Then
+                            If FuncFlag.A1ClapBoardMode = 0 Then
+                                If T(112).Count > LoadCellTime + A1_WaitTime Then
+                                    'If A1.Ready = True Then
+                                    If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
+                                    LoadCellAftData = LoadCellData
+                                    LoadCellsubtract = LoadCellPreData - LoadCellAftData
+                                    If LoadCellsubtract > PDData.RecipeWeight * 1.5 Or LoadCellsubtract < PDData.RecipeWeight * 0.7 Then '相減大於一片重量
+                                        B12.Run_Step = 56
+                                        T(112).Count = 0
+                                        A1.Ready = False
+                                    Else
+                                        A1.Prepare = True
+                                        PD_Count = PD_Count + 1
+                                        B12.Run_Step = 70
+                                        T(112).Count = 0
+                                        A1.Ready = False
+                                    End If
+                                    'End If
                                 End If
-                                'End If
+                            Else
+                                A1.Prepare = True
+                                PD_Count = PD_Count + 1
+                                B12.Run_Step = 70
+                                T(112).Count = 0
                             End If
                         Else
                             A1.Prepare = True
@@ -13295,11 +13523,41 @@ Public ModClient2 As New ModbusClient '2022/08/29
                             B12.Run_Step = 70
                             T(112).Count = 0
                         End If
-                    Else
-                        A1.Prepare = True
-                        PD_Count = PD_Count + 1
-                        B12.Run_Step = 70
-                        T(112).Count = 0
+                    End If
+                Else
+                    If T(112).Count > A1_WaitTime * 2 Then
+                        If FuncFlag.LoadCell = True Then
+                            If FuncFlag.A1ClapBoardMode = 0 Then
+                                If T(112).Count > LoadCellTime + A1_WaitTime Then
+                                    'If A1.Ready = True Then
+                                    If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
+                                    LoadCellAftData = LoadCellData
+                                    LoadCellsubtract = LoadCellPreData - LoadCellAftData
+                                    If LoadCellsubtract > PDData.RecipeWeight * 1.5 Or LoadCellsubtract < PDData.RecipeWeight * 0.7 Then '相減大於一片重量
+                                        B12.Run_Step = 56
+                                        T(112).Count = 0
+                                        A1.Ready = False
+                                    Else
+                                        A1.Prepare = True
+                                        PD_Count = PD_Count + 1
+                                        B12.Run_Step = 70
+                                        T(112).Count = 0
+                                        A1.Ready = False
+                                    End If
+                                    'End If
+                                End If
+                            Else
+                                A1.Prepare = True
+                                PD_Count = PD_Count + 1
+                                B12.Run_Step = 70
+                                T(112).Count = 0
+                            End If
+                        Else
+                            A1.Prepare = True
+                            PD_Count = PD_Count + 1
+                            B12.Run_Step = 70
+                            T(112).Count = 0
+                        End If
                     End If
                 End If
 
@@ -13380,13 +13638,13 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 T(112).Count = 0
 
             Case 66 '[判斷]線馬取的片數為1片或兩片
-                If T(112).Count > A1_WaitTime Then
+                If T(112).Count > A1_WaitTime * 2 Then
                     If FuncFlag.A1ClapBoardMode = 0 Then
                         If A1.Ready = True Then
                             If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
                             LoadCellAftData = LoadCellData
                             LoadCellsubtract = LoadCellPreData - LoadCellAftData
-                            If LoadCellsubtract >= PDData.RecipeWeight * LoadCellMinimum And LoadCellsubtract < PDData.RecipeWeight * LoadCellMaximum Then
+                            If LoadCellsubtract >= PDData.RecipeWeight * 0.7 And LoadCellsubtract < PDData.RecipeWeight * 1.5 Then
                                 B12.Run_Step = 70
                                 A1.Prepare = True
                                 PD_Count = PD_Count + 1
@@ -13954,7 +14212,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 'End If
 
             Case 210 '[動作]B12 Axis 移動至P(2) B2預備位置
-                If B11.Now_Helping = False And B11.Now_Site = 2 Then
+                If B11.Now_Helping = False And (B11.Now_Site = 2 Or B11.Now_Site = 3) Then
                     'If A1.safe = True Then
                     'B12
                     DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B12).SA_1.Drst = DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B12).POS_Param(2).Drst
@@ -14102,9 +14360,14 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 T(112).Count = 0
 
             Case 522 '[動作]B12右產品吸取真空1、B12右產品吸取真空2 DO_61、62 ON
-                DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = True 'B12右產品吸取真空1 DO_61 ON
-                DMCard(NodeType.IOIdx).D_OUT.Status_B(66) = True 'B12左導板吸取真空 DO_66 ON
-                DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = True 'B11左產品吸取真空1 DO_13 ON
+                '2025/12/08 Elliott
+                If B2.ProductIn = False Then
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = True 'B11左產品吸取真空1 DO_13 ON
+                Else
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(61) = True 'B12右產品吸取真空1 DO_61 ON
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(66) = True 'B12左導板吸取真空 DO_66 ON
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = True 'B11左產品吸取真空1 DO_13 ON
+                End If
                 B12.Run_Step = 530
                 T(112).Count = 0
 
@@ -14160,7 +14423,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 534 '[判斷]B12右導板吸取真空檢知 DI_86 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(86) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or F2.TapePasteError = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(86) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or F2.TapePasteError = True Or B2.ProductIn = False Then
                     B12.Run_Step = 705
                     T(112).Count = 0
                 Else
@@ -14171,8 +14434,8 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         DMCard(NodeType.IOIdx).D_OUT.Status_B(60) = False 'B12右產品吸取升降汽缸 DO_60 OFF
                         DMCard(NodeType.IOIdx).D_OUT.Status_B(65) = False 'B12右導板吸取升降汽缸 DO_65 OFF
                         'B11
-                        DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = False 'B11左產品吸取真空1 DO_13 ON
-                        DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = False 'B11左產品吸取升降汽缸 DO_12 ON
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = False 'B11左產品吸取真空1 DO_13 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = False 'B11左產品吸取升降汽缸 DO_12 OFF
                         A1.Prepare = True
                         B12.Error_Step = B12.Run_Step
                         B12.Run_Step = 999
@@ -14181,7 +14444,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 705 '[判斷]B12右產品吸取真空檢知 DI_87 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(87) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(87) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or B2.ProductIn = False Then
                     B12.Run_Step = 710
                     T(112).Count = 0
                 Else
@@ -14192,8 +14455,8 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         DMCard(NodeType.IOIdx).D_OUT.Status_B(60) = False 'B12右產品吸取升降汽缸 DO_60 OFF
                         DMCard(NodeType.IOIdx).D_OUT.Status_B(65) = False 'B12右導板吸取升降汽缸 DO_65 OFF
                         'B11
-                        DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = False 'B11左產品吸取真空1 DO_13 ON
-                        DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = False 'B11左產品吸取升降汽缸 DO_12 ON
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = False 'B11左產品吸取真空1 DO_13 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = False 'B11左產品吸取升降汽缸 DO_12 OFF
                         A1.Prepare = True
                         B12.Error_Step = B12.Run_Step
                         B12.Run_Step = 999
@@ -14218,11 +14481,11 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 Else
                     If T(112).Count > IODelay20 Then        '異常偵測時間須能設定
                         'B11
-                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = False 'B11左產品吸取真空1 DO_13 ON
-                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = False 'B11左產品吸取升降汽缸 DO_12 ON
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = False 'B11左產品吸取真空1 DO_13 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = False 'B11左產品吸取升降汽缸 DO_12 OFF
                         'B12
-                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(60) = False 'B12右產品吸取升降汽缸 DO_60 OFF
-                        'DMCard(NodeType.IOIdx).D_OUT.Status_B(65) = False 'B12右導板吸取升降汽缸 DO_65 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(60) = False 'B12右產品吸取升降汽缸 DO_60 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(65) = False 'B12右導板吸取升降汽缸 DO_65 OFF
                         A1.Prepare = True
                         B12.Error_Step = B12.Run_Step
                         B12.Run_Step = 999
@@ -14283,7 +14546,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 539 '[判斷]線馬取的片數為1片或兩片
-                If T(112).Count > A1_WaitTime Then
+                If T(112).Count > A1_WaitTime * 2 Then
                     If DMCard(NodeType.IOIdx).D_IN.Status_B(20) = True Then
                         If FuncFlag.LoadCell = True Then
                             If FuncFlag.A1ClapBoardMode = 0 Then
@@ -14292,7 +14555,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                                     If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
                                     LoadCellAftData = LoadCellData
                                     LoadCellsubtract = LoadCellPreData - LoadCellAftData
-                                    If LoadCellsubtract > PDData.RecipeWeight * LoadCellMaximum Or LoadCellsubtract < PDData.RecipeWeight * LoadCellMinimum Then
+                                    If LoadCellsubtract > PDData.RecipeWeight * 1.5 Or LoadCellsubtract < PDData.RecipeWeight * 0.7 Then
                                         '相減大於一片重量or小於半片重量
                                         B12.Run_Step = 540
                                         T(112).Count = 0
@@ -14322,8 +14585,8 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     Else
                         If T(112).Count > 10 Then        '異常偵測時間須能設定
                             'B11
-                            DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = False 'B11左產品吸取真空1 DO_13 OFF
-                            DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = False 'B11左產品吸取升降汽缸 DO_12 OFF
+                            'DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = False 'B11左產品吸取真空1 DO_13 OFF
+                            'DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = False 'B11左產品吸取升降汽缸 DO_12 OFF
                             A1.Prepare = True
                             B12.Error_Step = B12.Run_Step
                             B12.Run_Step = 999
@@ -14437,7 +14700,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 T(112).Count = 0
 
             Case 570 '[判斷]B12右導板吸取真空檢知 DI_86 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(86) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or F2.TapePasteError = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(86) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or F2.TapePasteError = True Or B2.ProductIn = False Then
                     B12.Run_Step = 571
                     PD_Count = PD_Count + 1
                     T(112).Count = 0
@@ -14457,7 +14720,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 571 '[判斷]B12右產品吸取真空檢知 DI_87 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(87) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or F2.TapePasteError = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(87) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or F2.TapePasteError = True Or B2.ProductIn = False Then
                     B2.ProductIn = False '2025/03/18 Elliott
                     B12.Run_Step = 572
                     T(112).Count = 0
@@ -14514,7 +14777,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 573 '[判斷]線馬取的片數為1片或兩片
-                If T(112).Count > A1_WaitTime Then
+                If T(112).Count > A1_WaitTime * 2 Then
                     If FuncFlag.A1ClapBoardMode = 0 Then
                         If B12LoadCellOK = True Then
                             B12LoadCellOK = False
@@ -14523,45 +14786,46 @@ Public ModClient2 As New ModbusClient '2022/08/29
                             LoadCellRpt = 0 '歸零計數次數
                         Else
                             If A1.Ready = True Then
-                                If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
-                                LoadCellAftData = LoadCellData
-                                LoadCellsubtract = LoadCellPreData - LoadCellAftData
-                                If LoadCellsubtract >= PDData.RecipeWeight * LoadCellMinimum And LoadCellsubtract < PDData.RecipeWeight * LoadCellMaximum Then
-                                    B12.Run_Step = 574
-                                    A1.Prepare = True
-                                    PD_Count = PD_Count + 1
-                                    T(112).Count = 0
-                                    LoadCellRpt = 0 '歸零計數次數
-                                    A1.Ready = False
-                                Else
-                                    If LoadCellRpt >= LoadCellRptCount Then
-                                        If T(112).Count > IODelay20 Then
-                                            LoadCellRpt = 0 '歸零計數次數
-                                            'B11
-                                            'DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = False 'B11左產品吸取真空1 DO_13 OFF
-                                            A1.Prepare = True
-                                            '2023/12/28 Elliott
-                                            If B12.Retry_Count < 1 Then
-                                                B12.Error_Step = B12.Run_Step
-                                                B12.Run_Step = 888
-                                                B12.Retry_Count += 1
-                                            Else
-                                                DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = True 'B11左產品吸取升降汽缸 DO_12 ON '2025/06/10 Elliott
-                                                B12.Error_Step = B12.Run_Step
-                                                'B12.Run_Step = 999
-                                                'Record.AlarmCount = Record.AlarmCount + 1
-                                                B12.Run_Step = 1573
-                                                B12.Retry_Count = 0
-                                            End If
-                                        End If
-                                    Else
-                                        LoadCellRpt = LoadCellRpt + 1
-                                        B12.Run_Step = 540
+                                If T(112).Count > LoadCellTime + A1_WaitTime Then
+                                    If LoadCellData > 10000 Or LoadCellData < 0 Then LoadCellData = 0
+                                    LoadCellAftData = LoadCellData
+                                    LoadCellsubtract = LoadCellPreData - LoadCellAftData
+                                    If LoadCellsubtract >= PDData.RecipeWeight * 0.7 And LoadCellsubtract < PDData.RecipeWeight * 1.5 Then
+                                        B12.Run_Step = 574
+                                        A1.Prepare = True
+                                        PD_Count = PD_Count + 1
                                         T(112).Count = 0
+                                        LoadCellRpt = 0 '歸零計數次數
                                         A1.Ready = False
+                                    Else
+                                        If LoadCellRpt >= LoadCellRptCount Then
+                                            If T(112).Count > IODelay20 Then
+                                                LoadCellRpt = 0 '歸零計數次數
+                                                'B11
+                                                'DMCard(NodeType.IOIdx).D_OUT.Status_B(13) = False 'B11左產品吸取真空1 DO_13 OFF
+                                                A1.Prepare = True
+                                                '2023/12/28 Elliott
+                                                If B12.Retry_Count < 1 Then
+                                                    B12.Error_Step = B12.Run_Step
+                                                    B12.Run_Step = 888
+                                                    B12.Retry_Count += 1
+                                                Else
+                                                    DMCard(NodeType.IOIdx).D_OUT.Status_B(12) = True 'B11左產品吸取升降汽缸 DO_12 ON '2025/06/10 Elliott
+                                                    B12.Error_Step = B12.Run_Step
+                                                    'B12.Run_Step = 999
+                                                    'Record.AlarmCount = Record.AlarmCount + 1
+                                                    B12.Run_Step = 1573
+                                                    B12.Retry_Count = 0
+                                                End If
+                                            End If
+                                        Else
+                                            LoadCellRpt = LoadCellRpt + 1
+                                            B12.Run_Step = 540
+                                            T(112).Count = 0
+                                            A1.Ready = False
+                                        End If
                                     End If
                                 End If
-
                             End If
                         End If
                     Else
@@ -14666,7 +14930,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 584 '[判斷]B12右導板吸取真空檢知 DI_86 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(86) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or F2.TapePasteError = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(86) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or F2.TapePasteError = True Or B2.ProductIn = False Then
                     B12.Run_Step = 585
                     T(112).Count = 0
                 Else
@@ -14678,7 +14942,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 585 '[判斷]B12右產品吸取真空檢知 DI_87 ON
-                If DMCard(NodeType.IOIdx).D_IN.Status_B(87) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or F2.TapePasteError = True Then
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(87) = True Or Check.VC_CheckByPass = 1 Or B2SkipStep = True Or F2.TapePasteError = True Or B2.ProductIn = False Then
                     B12.Run_Step = 586
                     T(112).Count = 0
                 Else
@@ -14968,6 +15232,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         B12.Error_Step = 0
                         Exit Select
                     End If
+                    B12.Retry_Count = 0
                 Else
                     A1.Prepare = True
                 End If
@@ -15080,11 +15345,14 @@ Public ModClient2 As New ModbusClient '2022/08/29
             Case 533
                 B12.Run_Step = 530
             Case 534
+                B2.ProductIn = False    '2025/12/08 Elliott
                 LoadCellPreData = LoadCellData
                 B12.Run_Step = 520
             Case 705
+                LoadCellPreData = LoadCellData
                 B12.Run_Step = 520
             Case 710
+                LoadCellPreData = LoadCellData
                 B12.Run_Step = 520
             Case 536
                 B12.Run_Step = 535
@@ -16806,7 +17074,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     B2.Run_Step = 295
                     T(120).Count = 0
                 Else
-                    If (DMCard(NodeType.IOIdx).D_IN.Status_B(91) = False Or DMCard(NodeType.IOIdx).D_IN.Status_B(114) = False) Then
+                    If (DMCard(NodeType.IOIdx).D_IN.Status_B(91) = False Or DMCard(NodeType.IOIdx).D_IN.Status_B(114) = False) And Check.Raw_CheckByPass = 0 Then
                         DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2).SV_JOG_Stop()
                         'DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2).SA_1.Drst = DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2).POS_Param(3).Drst
                         'DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2).SA_1.StrVel = DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2).POS_Param(3).StrVel
@@ -17064,7 +17332,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         'B2.Finished = True
                         'B2.Now_Runing = False
                         'B2.Ready = False
-                        B2.Run_Step = 340 '335      2023/09/21 Elliott
+                        B2.Run_Step = 337   '340 '335      2023/09/21 Elliott
                         T(120).Count = 0
                     Else
                         If T(120).Count > 100 Then
@@ -17077,6 +17345,19 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     B2.Run_Step = 999
                     Record.AlarmCount = Record.AlarmCount + 1
                 End If
+
+            Case 337 '[判斷] B2右產品載台吸取真空後檢知(DI91_ON) and B2右產品載台吸取真空前檢知(DI88_ON)
+                '2025/12/08　Elliott
+                If (DMCard(NodeType.IOIdx).D_IN.Status_B(91) = True And DMCard(NodeType.IOIdx).D_IN.Status_B(88) = True) Or Check.VC_CheckByPass = 1 Or B2.ProductIn = False Then
+                    B2.Run_Step = 340
+                    T(120).Count = 0
+                Else
+                    If T(120).Count > IODelay20 Then
+                        B2.Error_Step = B2.Run_Step
+                        B2.Run_Step = 999
+                    End If
+                End If
+
 
             Case 335 '[判斷]F2滾輪清潔次數是否超過設定值
                 If F2_Total_Roll_Count >= F2_Total_Roll_Count_Compare Then
@@ -17487,6 +17768,11 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 B2.Run_Step = 325
             Case 335
                 B2.Run_Step = 335
+
+            Case 337
+                B2.ProductIn = False
+                B2.Run_Step = 337       '2025/12/08　Elliott
+
             Case 340
                 F2TapeError = False
                 B2.Run_Step = 340
@@ -17672,10 +17958,85 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     T(220).Count = 0
                 Else
                     If T(220).Count > IODelay20 Then
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(81) = False 'C2右導板Y軸向汽缸 DO_81 OFF
+                        DMCard(NodeType.IOIdx).D_OUT.Status_B(80) = False 'C2右導板X軸向汽缸 DO_80 OFF
+                        'C2.Error_Step = C2.Run_Step
+                        'C2.Run_Step = 999
+                        'Record.AlarmCount = Record.AlarmCount + 1
+                        C2.Error_Step = C2.Run_Step
+                        C2.Run_Step = 300
+                    End If
+                End If
+
+            Case 300 '[動作]C2右導板X軸向汽缸 DO_80 OFF
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(80) = False 'C2右導板X軸向汽缸 DO_80 OFF 
+                C2.Run_Step = 305
+                T(220).Count = 0
+                C2.Ready = False
+
+            Case 305 '[判斷]C2右導板X軸向汽缸原點 DI_103 ON
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(103) = True Then
+                    C2.Run_Step = 310
+                    T(220).Count = 0
+                Else
+                    If T(220).Count > IODelay20 Then
                         C2.Error_Step = C2.Run_Step
                         C2.Run_Step = 999
                         Record.AlarmCount = Record.AlarmCount + 1
                     End If
+                End If
+
+            Case 310 '[動作]C2右導板Y軸向汽缸 DO_81 OFF
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(81) = False 'C2右導板Y軸向汽缸 DO_81 OFF
+                C2.Run_Step = 315
+                T(220).Count = 0
+
+            Case 315 '[判斷]C2右導板Y軸向汽缸原點 DI_105 ON
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(105) = True Then
+                    C2.Run_Step = 320
+                    T(220).Count = 0
+                Else
+                    If T(220).Count > IODelay20 Then
+                        C2.Error_Step = C2.Run_Step
+                        C2.Run_Step = 999
+                        Record.AlarmCount = Record.AlarmCount + 1
+                    End If
+                End If
+
+            Case 320 '[動作]C2料匣回下極限 DO_77 ON
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(77) = True 'C2右導板料匣馬達正轉 DO_77 ON
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(78) = False 'C2右導板料匣馬達反轉 DO_78 OFF
+                C2.Run_Step = 325
+                T(220).Count = 0
+
+            Case 325 '[判斷]C2料匣下極限 DI_101 ON 
+                If DMCard(NodeType.IOIdx).D_IN.Status_B(101) = False Then '2022/08/13
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(77) = False 'C2右導板料匣馬達正轉 DO_77 OFF
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(78) = False 'C2右導板料匣馬達反轉 DO_78 OFF
+                    C2.Run_Step = 330
+                    T(220).Count = 0
+                Else
+                    If T(220).Count > IODelay100 Then
+                        C2.Error_Step = C2.Run_Step
+                        C2.Run_Step = 999
+                        Record.AlarmCount = Record.AlarmCount + 1
+                    End If
+                End If
+
+            Case 330 '[動作]C2右導板料匣上升
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(77) = True 'C2右導板料匣馬達正轉 DO_77 ON
+                DMCard(NodeType.IOIdx).D_OUT.Status_B(78) = True 'C2右導板料匣馬達反轉 DO_78 ON
+                C2.Run_Step = 335
+                T(220).Count = 0
+
+            Case 335 '[動作]C2右導板料匣停止上升
+                If T(220).Count > 10 Then
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(77) = False 'C2右導板料匣馬達正轉 DO_77 ON
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(78) = False 'C2右導板料匣馬達反轉 DO_78 ON
+                    C2.Error_Step = 5
+                    C2.Run_Step = 999
+                    C2.Ready = False
+                    T(220).Count = 0
                 End If
 
             Case 10 '[判斷]C2右導板料匣到位檢知 DI_98 ON
@@ -17866,7 +18227,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 End If
 
             Case 200 '[動作]C2右導板料匣馬達正轉 DO_77 ON
-                DMCard(NodeType.IOIdx).D_OUT.Status_B(81) = True 'C2右導板Y軸向汽缸 DO_81 ON
+                'DMCard(NodeType.IOIdx).D_OUT.Status_B(81) = True 'C2右導板Y軸向汽缸 DO_81 ON
                 DMCard(NodeType.IOIdx).D_OUT.Status_B(77) = True 'C2右導板料匣馬達正轉 DO_78 ON
                 DMCard(NodeType.IOIdx).D_OUT.Status_B(78) = False 'C2右導板料匣馬達反轉 DO_78 OFF
 
@@ -17957,6 +18318,14 @@ Public ModClient2 As New ModbusClient '2022/08/29
                 C2.Run_Step = 40
             Case 120
                 C2.Run_Step = 40
+
+            Case 305
+                C2.Run_Step = 300
+            Case 315
+                C2.Run_Step = 310
+            Case 325
+                C2.Run_Step = 320
+
         End Select
         T(220).Count = 0
         DMCard(NodeType.IOIdx).D_OUT.Status_B(6) = False
@@ -18232,6 +18601,8 @@ Public ModClient2 As New ModbusClient '2022/08/29
 
             Case 70 '[判斷]D2右導板吸取真空檢知 DI_96 ON
                 If DMCard(NodeType.IOIdx).D_IN.Status_B(96) = True Or Check.VC_CheckByPass = 1 Then 'D2右導板吸取真空檢知 DI_96
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(80) = False 'C2右導板X軸向汽缸 DO_80 OFF
+                    DMCard(NodeType.IOIdx).D_OUT.Status_B(81) = False 'C2右導板Y軸向汽缸 DO_81 OFF
                     D2.Run_Step = 80
                     C2.Go_Down = True
                     T(320).Count = 0
@@ -18240,6 +18611,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
                         DMCard(NodeType.IOIdx).D_OUT.Status_B(75) = False 'D2左導板吸取真空 DO_75 OFF
                         DMCard(NodeType.IOIdx).D_OUT.Status_B(76) = False 'D2右導板吹氣汽缸 DO_76 OFF
                         DMCard(NodeType.IOIdx).D_OUT.Status_B(74) = False 'D2右導板吸取汽缸 DO_74 OFF
+
                         D2.Error_Step = D2.Run_Step
                         D2.Run_Step = 999
                         Record.AlarmCount = Record.AlarmCount + 1
@@ -18346,8 +18718,9 @@ Public ModClient2 As New ModbusClient '2022/08/29
                     D2.Run_Step = 115
                     T(320).Count = 0
                 Else
-                    DMCard(NodeType.IOIdx).D_OUT.Status_B(80) = False
-                    DMCard(NodeType.IOIdx).D_OUT.Status_B(81) = False
+                    'DMCard(NodeType.IOIdx).D_OUT.Status_B(80) = False
+                    'DMCard(NodeType.IOIdx).D_OUT.Status_B(81) = False
+                    C2.Run_Step = -100
                     D2.Error_Step = D2.Run_Step
                     D2.Run_Step = 999
                 End If
@@ -18685,7 +19058,7 @@ Public ModClient2 As New ModbusClient '2022/08/29
             Case 65 '[判斷]E2右導板放置區有無料檢知 DI_110 OFF
                 'If T(420).Count > 5 Then
                 If DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2).Now_POS < DMCard(NodeType.ServoIdx).AxisName(AxisIndex.B2).POS_Param(8).Drst Then
-                    If DMCard(NodeType.IOIdx).D_IN.Status_B(110) = False Then
+                    If DMCard(NodeType.IOIdx).D_IN.Status_B(110) = False Or Check.Raw_CheckByPass = 1 Then
                         E2.Run_Step = 70
                         T(420).Count = 0
                     Else
